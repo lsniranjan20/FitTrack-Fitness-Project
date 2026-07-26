@@ -1,0 +1,669 @@
+<?php
+// Include authentication check
+require_once 'auth_check.php';
+?>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenges</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 min-h-screen flex items-center justify-center p-4">
+    <div class="challenges bg-white/90 backdrop-blur-sm shadow-xl rounded-xl p-6 w-full max-w-md">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-trophy mr-2 text-yellow-500"></i> Daily Challenges
+            </h3>
+            <span id="dateDisplay" class="text-sm text-gray-600"></span>
+        </div>
+        
+        <!-- Streak and Stats Section -->
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="flex items-center justify-between bg-blue-50 p-3 rounded-lg">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                        <i class="fas fa-fire text-blue-500"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-700">Today's streak</p>
+                        <p class="text-xs text-gray-500"><span id="streakCount">0</span> days</p>
+                    </div>
+                </div>
+                <button onclick="resetStreak()" class="text-xs text-red-500 hover:text-red-700">Reset</button>
+            </div>
+            
+            <div class="flex items-center justify-between bg-green-50 p-3 rounded-lg">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                        <i class="fas fa-award text-green-500"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-700">XP Earned</p>
+                        <p class="text-xs text-gray-500"><span id="xpCount">0</span> points</p>
+                    </div>
+                </div>
+                <button onclick="showXPHistory()" class="text-xs text-green-600 hover:text-green-800">History</button>
+            </div>
+        </div>
+        
+        <!-- Challenge Categories -->
+        <div class="flex overflow-x-auto pb-2 mb-4 gap-2 challenge-tabs">
+            <button onclick="filterChallenges('all')" class="category-btn active whitespace-nowrap px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-colors">All</button>
+            <button onclick="filterChallenges('workout')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-colors">Workout</button>
+            <button onclick="filterChallenges('nutrition')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-colors">Nutrition</button>
+            <button onclick="filterChallenges('mindfulness')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-colors">Mindfulness</button>
+            <button onclick="filterChallenges('hydration')" class="category-btn whitespace-nowrap px-4 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-colors">Hydration</button>
+        </div>
+        
+        <!-- Challenge List -->
+        <div class="bg-white rounded-lg shadow-inner p-4 mb-4 max-h-96 overflow-y-auto">
+            <ul id="dailyChallenges" class="space-y-3">
+                <!-- Challenges will be populated here -->
+            </ul>
+            <div id="emptyState" class="hidden text-center py-8">
+                <i class="fas fa-clipboard-list text-gray-300 text-4xl mb-2"></i>
+                <p class="text-gray-500">No challenges in this category yet.</p>
+                <p class="text-gray-400 text-sm">Add a new challenge below!</p>
+            </div>
+        </div>
+        
+        <!-- Progress Section -->
+        <div class="bg-white rounded-lg shadow-inner p-4 mb-4">
+            <div class="flex items-center justify-between mb-2">
+                <h4 class="font-medium text-gray-700">Progress</h4>
+                <span class="text-sm text-gray-500"><span id="completedCount">0</span>/<span id="totalCount">3</span> completed</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-green-500 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- Add Challenge Form -->
+        <form id="addChallengeForm" class="mb-4" onsubmit="addChallenge(event)">
+            <div class="flex gap-2 mb-2">
+                <input type="text" id="newChallenge" class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Add your workout (e.g., Squats)" required />
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center">
+                    <i class="fas fa-plus mr-1"></i> Add
+                </button>
+            </div>
+            <div class="flex gap-2">
+                <select id="challengeCategory" class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="workout">Workout</option>
+                    <option value="nutrition">Nutrition</option>
+                    <option value="mindfulness">Mindfulness</option>
+                    <option value="hydration">Hydration</option>
+                </select>
+                <input type="number" id="challengeXP" class="w-20 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="XP" min="1" max="100" value="10" />
+            </div>
+        </form>
+        
+        <!-- Action Buttons -->
+        <div class="flex gap-2">
+            <button onclick="completeAllChallenges()" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition flex items-center justify-center">
+                <i class="fas fa-check-circle mr-2"></i> Complete All
+            </button>
+            <button onclick="clearAllChallenges()" class="flex-1 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition flex items-center justify-center">
+                <i class="fas fa-trash-alt mr-2"></i> Clear All
+            </button>
+        </div>
+        
+        <!-- Challenge Templates -->
+        <div class="mt-4 pt-4 border-t border-gray-200">
+            <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium text-gray-700">Quick Add Templates</h4>
+                <button onclick="toggleTemplates()" class="text-blue-500 text-sm hover:text-blue-700">
+                    <span id="templateToggleText">Show</span> <i id="templateToggleIcon" class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div id="templateContainer" class="hidden grid grid-cols-2 gap-2">
+                <button onclick="addTemplateChallenge('Run 5km', 'workout', 20)" class="text-left p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <span class="block font-medium">Run 5km</span>
+                    <span class="text-xs text-gray-500">Workout • 20 XP</span>
+                </button>
+                <button onclick="addTemplateChallenge('Drink 8 glasses of water', 'hydration', 15)" class="text-left p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <span class="block font-medium">Drink 8 glasses</span>
+                    <span class="text-xs text-gray-500">Hydration • 15 XP</span>
+                </button>
+                <button onclick="addTemplateChallenge('10 minute meditation', 'mindfulness', 10)" class="text-left p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <span class="block font-medium">10 min meditation</span>
+                    <span class="text-xs text-gray-500">Mindfulness • 10 XP</span>
+                </button>
+                <button onclick="addTemplateChallenge('Eat 5 servings of vegetables', 'nutrition', 15)" class="text-left p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <span class="block font-medium">5 veggie servings</span>
+                    <span class="text-xs text-gray-500">Nutrition • 15 XP</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Share Section -->
+        <div class="mt-4 pt-4 border-t border-gray-200">
+            <button onclick="shareProgress()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition flex items-center justify-center">
+                <i class="fas fa-share-alt mr-2"></i> Share My Progress
+            </button>
+        </div>
+    </div>
+
+    <!-- XP History Modal -->
+    <div id="xpHistoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">XP History</h3>
+                <button onclick="closeXPHistory()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="max-h-80 overflow-y-auto">
+                <ul id="xpHistoryList" class="space-y-2">
+                    <!-- XP history will be populated here -->
+                </ul>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-200 flex justify-end">
+                <button onclick="closeXPHistory()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <script>
+        // Initialize variables
+        let streak = localStorage.getItem('streak') ? parseInt(localStorage.getItem('streak')) : 0;
+        let lastCompletedDate = localStorage.getItem('lastCompletedDate');
+        let xp = localStorage.getItem('xp') ? parseInt(localStorage.getItem('xp')) : 0;
+        let xpHistory = localStorage.getItem('xpHistory') ? JSON.parse(localStorage.getItem('xpHistory')) : [];
+        let currentFilter = 'all';
+        
+        // DOM elements
+        const dailyChallenges = document.getElementById('dailyChallenges');
+        const streakCount = document.getElementById('streakCount');
+        const xpCount = document.getElementById('xpCount');
+        const completedCount = document.getElementById('completedCount');
+        const totalCount = document.getElementById('totalCount');
+        const progressBar = document.getElementById('progressBar');
+        const dateDisplay = document.getElementById('dateDisplay');
+        const emptyState = document.getElementById('emptyState');
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateDisplay.textContent = new Date().toLocaleDateString('en-US', options);
+            
+            // Update streak display
+            streakCount.textContent = streak;
+            
+            // Update XP display
+            xpCount.textContent = xp;
+            
+            // Check if user completed challenges yesterday
+            checkStreak();
+            
+            // Load saved challenges
+            loadChallenges();
+            
+            // Update progress
+            updateProgress();
+        });
+        
+        function loadChallenges() {
+            const savedChallenges = localStorage.getItem('dailyChallenges');
+            
+            if (savedChallenges) {
+                const challenges = JSON.parse(savedChallenges);
+                
+                // Clear existing challenges
+                dailyChallenges.innerHTML = '';
+                
+                // Add saved challenges
+                challenges.forEach(challenge => {
+                    const newListItem = document.createElement('li');
+                    newListItem.className = "flex justify-between items-center bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition";
+                    newListItem.dataset.category = challenge.category || 'workout';
+                    newListItem.innerHTML = `
+                        <div class="flex items-center">
+                            <button onclick="toggleComplete(this)" class="w-5 h-5 border-2 ${challenge.completed ? 'bg-blue-500 border-blue-500' : 'border-gray-300'} rounded-full mr-3 flex items-center justify-center hover:border-blue-500">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </button>
+                            <div>
+                                <span class="text-gray-800 ${challenge.completed ? 'line-through text-gray-400' : ''}">${challenge.text}</span>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-xs px-2 py-0.5 rounded-full ${getCategoryBadgeClass(challenge.category)}">${challenge.category || 'workout'}</span>
+                                    <span class="text-xs text-gray-500 ml-2">${challenge.xp || 10} XP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-red-500 transition" onclick="deleteChallenge(this)">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    `;
+                    dailyChallenges.appendChild(newListItem);
+                });
+                
+                // Filter challenges if needed
+                filterChallenges(currentFilter);
+            } else {
+                // Add default challenges if no saved challenges
+                const defaultChallenges = [
+                    { text: "Run 5 km", category: "workout", xp: 20, completed: false },
+                    { text: "Complete 30 Push-ups", category: "workout", xp: 15, completed: false },
+                    { text: "Drink 3 liters of water", category: "hydration", xp: 10, completed: false }
+                ];
+                
+                localStorage.setItem('dailyChallenges', JSON.stringify(defaultChallenges));
+                loadChallenges();
+            }
+        }
+        
+        function saveChallenges() {
+            const challenges = [];
+            
+            document.querySelectorAll('#dailyChallenges li').forEach(li => {
+                challenges.push({
+                    text: li.querySelector('span').textContent,
+                    completed: li.querySelector('button:first-child').classList.contains('bg-blue-500'),
+                    category: li.dataset.category || 'workout',
+                    xp: parseInt(li.querySelector('.text-gray-500').textContent) || 10
+                });
+            });
+            
+            localStorage.setItem('dailyChallenges', JSON.stringify(challenges));
+        }
+        
+        function addChallenge(event) {
+            event.preventDefault();
+            const newChallengeInput = document.getElementById('newChallenge');
+            const newChallenge = newChallengeInput.value.trim();
+            const category = document.getElementById('challengeCategory').value;
+            const xpValue = document.getElementById('challengeXP').value || 10;
+            
+            if (newChallenge) {
+                const newListItem = document.createElement('li');
+                newListItem.className = "flex justify-between items-center bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition";
+                newListItem.dataset.category = category;
+                newListItem.innerHTML = `
+                    <div class="flex items-center">
+                        <button onclick="toggleComplete(this)" class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 flex items-center justify-center hover:border-blue-500">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </button>
+                        <div>
+                            <span class="text-gray-800">${newChallenge}</span>
+                            <div class="flex items-center mt-1">
+                                <span class="text-xs px-2 py-0.5 rounded-full ${getCategoryBadgeClass(category)}">${category}</span>
+                                <span class="text-xs text-gray-500 ml-2">${xpValue} XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 transition" onclick="deleteChallenge(this)">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                `;
+                dailyChallenges.appendChild(newListItem);
+                newChallengeInput.value = '';
+                
+                // Save challenges
+                saveChallenges();
+                
+                // Update total count and progress
+                updateTotalCount();
+                updateProgress();
+                
+                // Focus back on input
+                newChallengeInput.focus();
+                
+                // Check if we need to show/hide empty state
+                checkEmptyState();
+            }
+        }
+        
+        function addTemplateChallenge(text, category, xpValue) {
+            const newListItem = document.createElement('li');
+            newListItem.className = "flex justify-between items-center bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition";
+            newListItem.dataset.category = category;
+            newListItem.innerHTML = `
+                <div class="flex items-center">
+                    <button onclick="toggleComplete(this)" class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 flex items-center justify-center hover:border-blue-500">
+                        <i class="fas fa-check text-white text-xs"></i>
+                    </button>
+                    <div>
+                        <span class="text-gray-800">${text}</span>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs px-2 py-0.5 rounded-full ${getCategoryBadgeClass(category)}">${category}</span>
+                            <span class="text-xs text-gray-500 ml-2">${xpValue} XP</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="text-gray-400 hover:text-red-500 transition" onclick="deleteChallenge(this)">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            `;
+            dailyChallenges.appendChild(newListItem);
+            
+            // Save challenges
+            saveChallenges();
+            
+            // Update total count and progress
+            updateTotalCount();
+            updateProgress();
+            
+            // Check if we need to show/hide empty state
+            checkEmptyState();
+        }
+        
+        function deleteChallenge(button) {
+            const listItem = button.closest('li');
+            listItem.classList.add('opacity-0', 'translate-x-4', 'transition', 'duration-300');
+            
+            setTimeout(() => {
+                listItem.remove();
+                updateTotalCount();
+                updateProgress();
+            }, 300);
+        }
+        
+        function toggleComplete(button) {
+            const listItem = button.closest('li');
+            const isCompleted = button.classList.contains('bg-blue-500');
+            
+            if (isCompleted) {
+                button.classList.remove('bg-blue-500', 'border-blue-500');
+                button.classList.add('border-gray-300');
+                listItem.querySelector('span').classList.remove('line-through', 'text-gray-400');
+            } else {
+                button.classList.add('bg-blue-500', 'border-blue-500');
+                button.classList.remove('border-gray-300');
+                listItem.querySelector('span').classList.add('line-through', 'text-gray-400');
+                
+                // Add small animation
+                button.classList.add('animate-ping');
+                setTimeout(() => button.classList.remove('animate-ping'), 300);
+            }
+            
+            updateProgress();
+        }
+        
+        function completeAllChallenges() {
+            const checkButtons = document.querySelectorAll('#dailyChallenges li button:first-child');
+            let allCompleted = true;
+            
+            // Check if all are already completed
+            checkButtons.forEach(button => {
+                if (!button.classList.contains('bg-blue-500')) {
+                    allCompleted = false;
+                }
+            });
+            
+            if (allCompleted) {
+                // If all completed, uncomplete all
+                checkButtons.forEach(button => {
+                    button.classList.remove('bg-blue-500', 'border-blue-500');
+                    button.classList.add('border-gray-300');
+                    button.closest('li').querySelector('span').classList.remove('line-through', 'text-gray-400');
+                });
+            } else {
+                // If not all completed, complete all
+                checkButtons.forEach(button => {
+                    button.classList.add('bg-blue-500', 'border-blue-500');
+                    button.classList.remove('border-gray-300');
+                    button.closest('li').querySelector('span').classList.add('line-through', 'text-gray-400');
+                    
+                    // Add small animation with delay
+                    setTimeout(() => {
+                        button.classList.add('animate-ping');
+                        setTimeout(() => button.classList.remove('animate-ping'), 300);
+                    }, Math.random() * 300);
+                });
+                
+                // If all are now completed, show celebration
+                if (document.querySelectorAll('#dailyChallenges li').length > 0 && 
+                    document.querySelectorAll('#dailyChallenges li button.bg-blue-500').length === document.querySelectorAll('#dailyChallenges li').length) {
+                    celebrateCompletion();
+                    updateStreak();
+                }
+            }
+            
+            updateProgress();
+        }
+        
+        function clearAllChallenges() {
+            if (confirm('Are you sure you want to clear all challenges?')) {
+                dailyChallenges.innerHTML = '';
+                updateTotalCount();
+                updateProgress();
+            }
+        }
+        
+        function updateProgress() {
+            const total = document.querySelectorAll('#dailyChallenges li').length;
+            const completed = document.querySelectorAll('#dailyChallenges li button.bg-blue-500').length;
+            
+            completedCount.textContent = completed;
+            totalCount.textContent = total;
+            
+            if (total > 0) {
+                const progress = (completed / total) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                // Change color based on progress
+                if (progress === 100) {
+                    progressBar.className = "bg-gradient-to-r from-green-500 to-green-600 h-2.5 rounded-full";
+                } else if (progress >= 50) {
+                    progressBar.className = "bg-gradient-to-r from-blue-500 to-green-500 h-2.5 rounded-full";
+                } else {
+                    progressBar.className = "bg-gradient-to-r from-blue-500 to-blue-400 h-2.5 rounded-full";
+                }
+            } else {
+                progressBar.style.width = '0%';
+            }
+        }
+        
+        function updateTotalCount() {
+            totalCount.textContent = document.querySelectorAll('#dailyChallenges li').length;
+        }
+        
+        function updateStreak() {
+            const today = new Date().toDateString();
+            
+            if (lastCompletedDate !== today) {
+                // Check if it's consecutive (yesterday)
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                
+                if (lastCompletedDate === yesterday.toDateString() || !lastCompletedDate) {
+                    streak++;
+                } else {
+                    streak = 1; // Reset streak if not consecutive
+                }
+                
+                lastCompletedDate = today;
+                localStorage.setItem('streak', streak);
+                localStorage.setItem('lastCompletedDate', lastCompletedDate);
+                streakCount.textContent = streak;
+            }
+        }
+        
+        function checkStreak() {
+            if (!lastCompletedDate) return;
+            
+            const today = new Date();
+            const lastDate = new Date(lastCompletedDate);
+            const diffTime = today - lastDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // If more than one day has passed since last completion, reset streak
+            if (diffDays > 1) {
+                streak = 0;
+                localStorage.setItem('streak', streak);
+                streakCount.textContent = streak;
+            }
+        }
+        
+        function resetStreak() {
+            if (confirm('Are you sure you want to reset your streak?')) {
+                streak = 0;
+                localStorage.setItem('streak', streak);
+                streakCount.textContent = streak;
+            }
+        }
+        
+        function celebrateCompletion() {
+            // Create confetti effect
+            const confettiContainer = document.getElementById('confetti-container');
+            confettiContainer.innerHTML = '';
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti absolute rounded-full';
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 3 + 2;
+                
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = color;
+                confetti.style.left = `${left}%`;
+                confetti.style.top = '-10px';
+                confetti.style.animation = `fall ${animationDuration}s linear forwards`;
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 3000);
+        }
+        
+        function filterChallenges(filter) {
+            currentFilter = filter;
+            const challenges = document.querySelectorAll('#dailyChallenges li');
+            
+            challenges.forEach(challenge => {
+                if (filter === 'all' || challenge.dataset.category === filter) {
+                    challenge.style.display = 'flex';
+                } else {
+                    challenge.style.display = 'none';
+                }
+            });
+            
+            checkEmptyState();
+        }
+        
+        function checkEmptyState() {
+            const visibleChallenges = document.querySelectorAll('#dailyChallenges li:not([style*="display: none"])');
+            emptyState.style.display = visibleChallenges.length === 0 ? 'block' : 'none';
+        }
+        
+        function toggleTemplates() {
+            const templateContainer = document.getElementById('templateContainer');
+            const templateToggleText = document.getElementById('templateToggleText');
+            const templateToggleIcon = document.getElementById('templateToggleIcon');
+            
+            if (templateContainer.style.display === 'none' || templateContainer.style.display === '') {
+                templateContainer.style.display = 'grid';
+                templateToggleText.textContent = 'Hide';
+                templateToggleIcon.classList.remove('fa-chevron-down');
+                templateToggleIcon.classList.add('fa-chevron-up');
+            } else {
+                templateContainer.style.display = 'none';
+                templateToggleText.textContent = 'Show';
+                templateToggleIcon.classList.remove('fa-chevron-up');
+                templateToggleIcon.classList.add('fa-chevron-down');
+            }
+        }
+        
+        function showXPHistory() {
+            const xpHistoryModal = document.getElementById('xpHistoryModal');
+            const xpHistoryList = document.getElementById('xpHistoryList');
+            
+            xpHistoryList.innerHTML = xpHistory.map((entry, index) => `
+                <li class="flex justify-between items-center">
+                    <span class="text-gray-700">${entry.date}</span>
+                    <span class="text-green-500">${entry.xp} XP</span>
+                </li>
+            `).join('');
+            
+            xpHistoryModal.classList.remove('hidden');
+        }
+        
+        function closeXPHistory() {
+            const xpHistoryModal = document.getElementById('xpHistoryModal');
+            xpHistoryModal.classList.add('hidden');
+        }
+        
+        function shareProgress() {
+            const progressMessage = `I've completed ${completedCount.textContent}/${totalCount.textContent} challenges! 🏆 #DailyChallenges`;
+            const shareUrl = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Daily Challenges Progress',
+                    text: progressMessage,
+                    url: shareUrl
+                }).then(() => {
+                    console.log('Thanks for sharing!');
+                }).catch((error) => {
+                    console.error('Error sharing:', error);
+                });
+            } else {
+                const shareLink = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(progressMessage)}`;
+                window.open(shareLink, '_blank');
+            }
+        }
+        
+        function getCategoryBadgeClass(category) {
+            switch (category) {
+                case 'workout':
+                    return 'bg-blue-100 text-blue-800';
+                case 'nutrition':
+                    return 'bg-green-100 text-green-800';
+                case 'mindfulness':
+                    return 'bg-yellow-100 text-yellow-800';
+                case 'hydration':
+                    return 'bg-cyan-100 text-cyan-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .confetti {
+            animation-timing-function: cubic-bezier(0.1, 0.8, 1.0, 1.0);
+        }
+        
+        /* Custom scrollbar */
+        #dailyChallenges::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #dailyChallenges::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        #dailyChallenges::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        
+        #dailyChallenges::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+    </style>
+</body>
+</html>

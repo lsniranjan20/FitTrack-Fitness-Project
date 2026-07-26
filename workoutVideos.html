@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workout Videos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .video-card {
+      transition: all 0.3s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-gray-300 from-gray-900 via-gray-800 to-gray-900 text-gray-100 min-h-screen p-6 font-sans">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- Header with Navigation -->
+    <header class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <h1 class="text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 tracking-wide py-4">🎬 Workout Videos</h1>
+      
+      <nav class="flex gap-2">
+        <a href="functionality.php" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-home mr-2"></i> Dashboard
+        </a>
+        <a href="gamifiedWorkout.html" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-dumbbell mr-2"></i> Workouts
+        </a>
+        <a href="dailyChallenges.html" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-trophy mr-2"></i> Challenges
+        </a>
+      </nav>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 transition-all duration-300">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="relative flex-grow">
+          <input type="text" id="searchInput" placeholder="Search for exercises..." 
+                class="w-full p-3 pl-10 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+        </div>
+        <button onclick="searchVideos()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors duration-300 flex items-center justify-center">
+          <i class="fas fa-search mr-2"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 transition-all duration-300">
+      <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Muscle Groups</h2>
+      
+      <div class="flex overflow-x-auto pb-2 gap-3">
+        <button onclick="filterVideos('all')" class="category-filter active whitespace-nowrap px-4 py-2 bg-blue-600/80 hover:bg-blue-700 rounded-lg transition-colors">
+          All Videos
+        </button>
+        <button onclick="filterVideos('chest')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Chest
+        </button>
+        <button onclick="filterVideos('back')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Back
+        </button>
+        <button onclick="filterVideos('legs')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Legs
+        </button>
+        <button onclick="filterVideos('shoulders')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Shoulders
+        </button>
+        <button onclick="filterVideos('arms')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Arms
+        </button>
+        <button onclick="filterVideos('abs')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Abs
+        </button>
+        <button onclick="filterVideos('fullbody')" class="category-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+          Full Body
+        </button>
+      </div>
+    </div>
+
+    <!-- Videos Grid -->
+    <div id="videosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Videos will be dynamically added here -->
+    </div>
+  </div>
+
+  <script>
+    // Enhanced Video Data with 7 exercises per muscle group
+    const workoutVideos = [
+      // CHEST (7 exercises)
+      {
+        id: 1,
+        title: "Barbell Bench Press",
+        description: "The king of chest exercises for overall pectoral development.",
+        thumbnail: "https://img.youtube.com/vi/IODxDxX7oi4/maxresdefault.jpg",
+        videoId: "IODxDxX7oi4",
+        category: "chest",
+        duration: "5:24",
+        difficulty: "Intermediate",
+        trainer: "Jeff Cavaliere"
+      },
+      {
+        id: 2,
+        title: "Incline Dumbbell Press",
+        description: "Targets upper chest fibers for balanced development.",
+        thumbnail: "https://img.youtube.com/vi/VmB1G1K7v94/maxresdefault.jpg",
+        videoId: "VmB1G1K7v94",
+        category: "chest",
+        duration: "6:12",
+        difficulty: "Intermediate",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 3,
+        title: "Chest Dips",
+        description: "Bodyweight exercise that emphasizes lower chest.",
+        thumbnail: "https://img.youtube.com/vi/dX_nSOOJIsE/maxresdefault.jpg",
+        videoId: "dX_nSOOJIsE",
+        category: "chest",
+        duration: "4:45",
+        difficulty: "Advanced",
+        trainer: "Chris Heria"
+      },
+      {
+        id: 4,
+        title: "Cable Flyes",
+        description: "Isolates chest muscles with constant tension.",
+        thumbnail: "https://img.youtube.com/vi/taI4XduLpTk/maxresdefault.jpg",
+        videoId: "taI4XduLpTk",
+        category: "chest",
+        duration: "5:18",
+        difficulty: "Beginner",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 5,
+        title: "Push-Up Variations",
+        description: "10 different push-up styles for complete chest activation.",
+        thumbnail: "https://img.youtube.com/vi/89e518dl4I8/maxresdefault.jpg",
+        videoId: "89e518dl4I8",
+        category: "chest",
+        duration: "8:42",
+        difficulty: "Beginner",
+        trainer: "Chris Heria"
+      },
+      {
+        id: 6,
+        title: "Pec Deck Machine",
+        description: "Isolation exercise for chest squeeze and definition.",
+        thumbnail: "https://img.youtube.com/vi/7aLJx8GZf1o/maxresdefault.jpg",
+        videoId: "7aLJx8GZf1o",
+        category: "chest",
+        duration: "4:30",
+        difficulty: "Beginner",
+        trainer: "Mike Thurston"
+      },
+      {
+        id: 7,
+        title: "Decline Bench Press",
+        description: "Focuses on lower chest development.",
+        thumbnail: "https://img.youtube.com/vi/SrqOu55lrYU/maxresdefault.jpg",
+        videoId: "SrqOu55lrYU",
+        category: "chest",
+        duration: "5:55",
+        difficulty: "Intermediate",
+        trainer: "Jeff Nippard"
+      },
+
+      // BACK (7 exercises)
+      {
+        id: 8,
+        title: "Pull-Ups",
+        description: "Fundamental exercise for lat width and upper back.",
+        thumbnail: "https://img.youtube.com/vi/eE7dzM0iexc/maxresdefault.jpg",
+        videoId: "eE7dzM0iexc",
+        category: "back",
+        duration: "7:12",
+        difficulty: "Intermediate",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 9,
+        title: "Bent Over Rows",
+        description: "Compound movement for overall back thickness.",
+        thumbnail: "https://img.youtube.com/vi/pYcpY20QaE8/maxresdefault.jpg",
+        videoId: "pYcpY20QaE8",
+        category: "back",
+        duration: "6:53",
+        difficulty: "Intermediate",
+        trainer: "Athlean-X"
+      },
+      {
+        id: 10,
+        title: "Lat Pulldown",
+        description: "Machine alternative to pull-ups for lat development.",
+        thumbnail: "https://img.youtube.com/vi/CAwf7n6Luuc/maxresdefault.jpg",
+        videoId: "CAwf7n6Luuc",
+        category: "back",
+        duration: "5:47",
+        difficulty: "Beginner",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 11,
+        title: "T-Bar Rows",
+        description: "Great for middle back and rhomboid development.",
+        thumbnail: "https://img.youtube.com/vi/j3Igk5nyZE4/maxresdefault.jpg",
+        videoId: "j3Igk5nyZE4",
+        category: "back",
+        duration: "6:22",
+        difficulty: "Advanced",
+        trainer: "Jeff Cavaliere"
+      },
+      {
+        id: 12,
+        title: "Seated Cable Rows",
+        description: "Targets entire back with emphasis on mid-back.",
+        thumbnail: "https://img.youtube.com/vi/GZbfZ033f74/maxresdefault.jpg",
+        videoId: "GZbfZ033f74",
+        category: "back",
+        duration: "5:15",
+        difficulty: "Beginner",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 13,
+        title: "Face Pulls",
+        description: "Essential for rear delts and upper back health.",
+        thumbnail: "https://img.youtube.com/vi/rep-qVOkqgk/maxresdefault.jpg",
+        videoId: "rep-qVOkqgk",
+        category: "back",
+        duration: "4:38",
+        difficulty: "Intermediate",
+        trainer: "Athlean-X"
+      },
+      {
+        id: 14,
+        title: "Deadlifts",
+        description: "The ultimate full-back and posterior chain exercise.",
+        thumbnail: "https://img.youtube.com/vi/1ZXobu7JvvE/maxresdefault.jpg",
+        videoId: "1ZXobu7JvvE",
+        category: "back",
+        duration: "8:27",
+        difficulty: "Advanced",
+        trainer: "Jeff Nippard"
+      },
+
+      // LEGS (7 exercises)
+      {
+        id: 15,
+        title: "Barbell Squats",
+        description: "The foundational leg exercise for overall development.",
+        thumbnail: "https://img.youtube.com/vi/RjexvOAsVtI/maxresdefault.jpg",
+        videoId: "RjexvOAsVtI",
+        category: "legs",
+        duration: "7:42",
+        difficulty: "Intermediate",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 16,
+        title: "Romanian Deadlifts",
+        description: "Focuses on hamstrings and glutes development.",
+        thumbnail: "https://img.youtube.com/vi/2SHsk9AzdjA/maxresdefault.jpg",
+        videoId: "2SHsk9AzdjA",
+        category: "legs",
+        duration: "6:15",
+        difficulty: "Intermediate",
+        trainer: "Jeff Nippard"
+      },
+      {
+        id: 17,
+        title: "Bulgarian Split Squats",
+        description: "Unilateral exercise for balanced leg development.",
+        thumbnail: "https://img.youtube.com/vi/aCa8R9II8F0/maxresdefault.jpg",
+        videoId: "aCa8R9II8F0",
+        category: "legs",
+        duration: "5:36",
+        difficulty: "Advanced",
+        trainer: "FitnessBlender"
+      },
+      {
+        id: 18,
+        title: "Leg Press Machine",
+        description: "Great for quad development with less spinal loading.",
+        thumbnail: "https://img.youtube.com/vi/IZxyjW7MPJQ/maxresdefault.jpg",
+        videoId: "IZxyjW7MPJQ",
+        category: "legs",
+        duration: "5:50",
+        difficulty: "Beginner",
+        trainer: "Mike Thurston"
+      },
+      {
+        id: 19,
+        title: "Walking Lunges",
+        description: "Functional exercise for legs and glutes.",
+        thumbnail: "https://img.youtube.com/vi/L8fvypPrzzs/maxresdefault.jpg",
+        videoId: "L8fvypPrzzs",
+        category: "legs",
+        duration: "4:28",
+        difficulty: "Intermediate",
+        trainer: "Chloe Ting"
+      },
+      {
+        id: 20,
+        title: "Calf Raises",
+        description: "Essential for developing calf muscles.",
+        thumbnail: "https://img.youtube.com/vi/-M4-G8p8fmc/maxresdefault.jpg",
+        videoId: "-M4-G8p8fmc",
+        category: "legs",
+        duration: "3:45",
+        difficulty: "Beginner",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 21,
+        title: "Leg Curl Machine",
+        description: "Isolates hamstrings for balanced leg development.",
+        thumbnail: "https://img.youtube.com/vi/ELOCsoDSmrg/maxresdefault.jpg",
+        videoId: "ELOCsoDSmrg",
+        category: "legs",
+        duration: "4:12",
+        difficulty: "Beginner",
+        trainer: "Scott Herman"
+      },
+
+      // SHOULDERS (7 exercises)
+      {
+        id: 22,
+        title: "Overhead Press",
+        description: "Core shoulder builder for all three deltoid heads.",
+        thumbnail: "https://img.youtube.com/vi/2Vprklw8cu8/maxresdefault.jpg",
+        videoId: "2Vprklw8cu8",
+        category: "shoulders",
+        duration: "6:18",
+        difficulty: "Intermediate",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 23,
+        title: "Lateral Raises",
+        description: "Targets medial deltoids for wider shoulders.",
+        thumbnail: "https://img.youtube.com/vi/3VcKaXpzqRo/maxresdefault.jpg",
+        videoId: "3VcKaXpzqRo",
+        category: "shoulders",
+        duration: "5:22",
+        difficulty: "Beginner",
+        trainer: "Jeff Nippard"
+      },
+      {
+        id: 24,
+        title: "Front Plate Raises",
+        description: "Focuses on anterior deltoid development.",
+        thumbnail: "https://img.youtube.com/vi/-t7fuZ0KhDA/maxresdefault.jpg",
+        videoId: "-t7fuZ0KhDA",
+        category: "shoulders",
+        duration: "3:58",
+        difficulty: "Beginner",
+        trainer: "Athlean-X"
+      },
+      {
+        id: 25,
+        title: "Rear Delt Flyes",
+        description: "Essential for balanced shoulder development.",
+        thumbnail: "https://img.youtube.com/vi/3MxHX9j15BU/maxresdefault.jpg",
+        videoId: "3MxHX9j15BU",
+        category: "shoulders",
+        duration: "4:15",
+        difficulty: "Beginner",
+        trainer: "Bob & Brad"
+      },
+      {
+        id: 26,
+        title: "Arnold Press",
+        description: "Rotational movement for complete deltoid activation.",
+        thumbnail: "https://img.youtube.com/vi/6Z15_WdXmVw/maxresdefault.jpg",
+        videoId: "6Z15_WdXmVw",
+        category: "shoulders",
+        duration: "5:40",
+        difficulty: "Intermediate",
+        trainer: "Mike Thurston"
+      },
+      {
+        id: 27,
+        title: "Upright Rows",
+        description: "Targets traps and medial deltoids.",
+        thumbnail: "https://img.youtube.com/vi/amCU-ziHITM/maxresdefault.jpg",
+        videoId: "amCU-ziHITM",
+        category: "shoulders",
+        duration: "4:50",
+        difficulty: "Intermediate",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 28,
+        title: "Shrugs",
+        description: "The definitive trap-building exercise.",
+        thumbnail: "https://img.youtube.com/vi/gzU9LXq2aGk/maxresdefault.jpg",
+        videoId: "gzU9LXq2aGk",
+        category: "shoulders",
+        duration: "4:05",
+        difficulty: "Beginner",
+        trainer: "Jeff Cavaliere"
+      },
+
+      // ARMS (7 exercises)
+      {
+        id: 29,
+        title: "Barbell Curls",
+        description: "Classic bicep builder for mass and strength.",
+        thumbnail: "https://img.youtube.com/vi/mqfzsbV0lUs/maxresdefault.jpg",
+        videoId: "mqfzsbV0lUs",
+        category: "arms",
+        duration: "5:07",
+        difficulty: "Beginner",
+        trainer: "Jeff Nippard"
+      },
+      {
+        id: 30,
+        title: "Tricep Dips",
+        description: "Bodyweight exercise for massive triceps.",
+        thumbnail: "https://img.youtube.com/vi/6kALZikXxLc/maxresdefault.jpg",
+        videoId: "6kALZikXxLc",
+        category: "arms",
+        duration: "4:35",
+        difficulty: "Intermediate",
+        trainer: "Chris Heria"
+      },
+      {
+        id: 31,
+        title: "Hammer Curls",
+        description: "Targets brachialis for thicker arms.",
+        thumbnail: "https://img.youtube.com/vi/zC3nLlEvin4/maxresdefault.jpg",
+        videoId: "zC3nLlEvin4",
+        category: "arms",
+        duration: "4:18",
+        difficulty: "Beginner",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 32,
+        title: "Skull Crushers",
+        description: "Isolation exercise for triceps development.",
+        thumbnail: "https://img.youtube.com/vi/jPLdzuHckI8/maxresdefault.jpg",
+        videoId: "jPLdzuHckI8",
+        category: "arms",
+        duration: "5:47",
+        difficulty: "Intermediate",
+        trainer: "Mike Thurston"
+      },
+      {
+        id: 33,
+        title: "Preacher Curls",
+        description: "Isolates biceps for peak development.",
+        thumbnail: "https://img.youtube.com/vi/fIWP-FRFNU0/maxresdefault.jpg",
+        videoId: "fIWP-FRFNU0",
+        category: "arms",
+        duration: "4:52",
+        difficulty: "Intermediate",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 34,
+        title: "Tricep Rope Pushdown",
+        description: "Great for triceps definition and separation.",
+        thumbnail: "https://img.youtube.com/vi/vB5OHsJ3EME/maxresdefault.jpg",
+        videoId: "vB5OHsJ3EME",
+        category: "arms",
+        duration: "4:10",
+        difficulty: "Beginner",
+        trainer: "Jeff Cavaliere"
+      },
+      {
+        id: 35,
+        title: "Zottman Curls",
+        description: "Works both biceps and forearms simultaneously.",
+        thumbnail: "https://img.youtube.com/vi/dQewJApUXn8/maxresdefault.jpg",
+        videoId: "dQewJApUXn8",
+        category: "arms",
+        duration: "3:55",
+        difficulty: "Intermediate",
+        trainer: "Athlean-X"
+      },
+
+      // ABS (7 exercises)
+      {
+        id: 36,
+        title: "Hanging Leg Raises",
+        description: "Advanced core exercise for full abdominal development.",
+        thumbnail: "https://img.youtube.com/vi/DHD1-2P94DI/maxresdefault.jpg",
+        videoId: "DHD1-2P94DI",
+        category: "abs",
+        duration: "6:28",
+        difficulty: "Advanced",
+        trainer: "Chloe Ting"
+      },
+      {
+        id: 37,
+        title: "Cable Crunches",
+        description: "Weighted crunch variation for progressive overload.",
+        thumbnail: "https://img.youtube.com/vi/2RrfnbTecPA/maxresdefault.jpg",
+        videoId: "2RrfnbTecPA",
+        category: "abs",
+        duration: "4:15",
+        difficulty: "Intermediate",
+        trainer: "Jeff Nippard"
+      },
+      {
+        id: 38,
+        title: "Plank Variations",
+        description: "Core stability exercise with multiple difficulty levels.",
+        thumbnail: "https://img.youtube.com/vi/pSHjTRCQxIw/maxresdefault.jpg",
+        videoId: "pSHjTRCQxIw",
+        category: "abs",
+        duration: "7:10",
+        difficulty: "Beginner",
+        trainer: "Pamela Reif"
+      },
+      {
+        id: 39,
+        title: "Russian Twists",
+        description: "Rotational movement for obliques and core.",
+        thumbnail: "https://img.youtube.com/vi/wkD8rjkodUI/maxresdefault.jpg",
+        videoId: "wkD8rjkodUI",
+        category: "abs",
+        duration: "3:45",
+        difficulty: "Beginner",
+        trainer: "Blogilates"
+      },
+      {
+        id: 40,
+        title: "Ab Wheel Rollouts",
+        description: "Challenging exercise for full core activation.",
+        thumbnail: "https://img.youtube.com/vi/2pLT-olgUJs/maxresdefault.jpg",
+        videoId: "2pLT-olgUJs",
+        category: "abs",
+        duration: "5:20",
+        difficulty: "Advanced",
+        trainer: "Athlean-X"
+      },
+      {
+        id: 41,
+        title: "Bicycle Crunches",
+        description: "Dynamic movement targeting entire abdominal wall.",
+        thumbnail: "https://img.youtube.com/vi/9FGilxCbdz8/maxresdefault.jpg",
+        videoId: "9FGilxCbdz8",
+        category: "abs",
+        duration: "4:05",
+        difficulty: "Beginner",
+        trainer: "FitnessBlender"
+      },
+      {
+        id: 42,
+        title: "Dragon Flags",
+        description: "Advanced core exercise popularized by Bruce Lee.",
+        thumbnail: "https://img.youtube.com/vi/4Aub1sODTds/maxresdefault.jpg",
+        videoId: "4Aub1sODTds",
+        category: "abs",
+        duration: "5:50",
+        difficulty: "Advanced",
+        trainer: "Chris Heria"
+      },
+
+      // FULL BODY (7 exercises)
+      {
+        id: 43,
+        title: "Burpees",
+        description: "Full body conditioning exercise that burns calories.",
+        thumbnail: "https://img.youtube.com/vi/ml6cT4AZdqI/maxresdefault.jpg",
+        videoId: "ml6cT4AZdqI",
+        category: "fullbody",
+        duration: "8:15",
+        difficulty: "Intermediate",
+        trainer: "Pamela Reif"
+      },
+      {
+        id: 44,
+        title: "Kettlebell Swings",
+        description: "Powerful hip hinge movement for posterior chain.",
+        thumbnail: "https://img.youtube.com/vi/mKDIuUbH94Q/maxresdefault.jpg",
+        videoId: "mKDIuUbH94Q",
+        category: "fullbody",
+        duration: "7:30",
+        difficulty: "Intermediate",
+        trainer: "Jeff Cavaliere"
+      },
+      {
+        id: 45,
+        title: "Clean and Press",
+        description: "Olympic lift variation for full body power.",
+        thumbnail: "https://img.youtube.com/vi/JyUqwkVpsi8/maxresdefault.jpg",
+        videoId: "JyUqwkVpsi8",
+        category: "fullbody",
+        duration: "9:45",
+        difficulty: "Advanced",
+        trainer: "Jeremy Ethier"
+      },
+      {
+        id: 46,
+        title: "Battle Ropes",
+        description: "High intensity conditioning for full body endurance.",
+        thumbnail: "https://img.youtube.com/vi/7o5hJoby2zI/maxresdefault.jpg",
+        videoId: "7o5hJoby2zI",
+        category: "fullbody",
+        duration: "10:20",
+        difficulty: "Intermediate",
+        trainer: "Scott Herman"
+      },
+      {
+        id: 47,
+        title: "Farmer's Walk",
+        description: "Functional exercise for grip, core, and full body.",
+        thumbnail: "https://img.youtube.com/vi/Fkzk_RqlYig/maxresdefault.jpg",
+        videoId: "Fkzk_RqlYig",
+        category: "fullbody",
+        duration: "5:15",
+        difficulty: "Beginner",
+        trainer: "Jeff Nippard"
+      },
+      {
+        id: 48,
+        title: "Box Jumps",
+        description: "Plyometric exercise for explosive power.",
+        thumbnail: "https://img.youtube.com/vi/t2b8u62VwNk/maxresdefault.jpg",
+        videoId: "t2b8u62VwNk",
+        category: "fullbody",
+        duration: "6:40",
+        difficulty: "Intermediate",
+        trainer: "Chris Heria"
+      },
+      {
+        id: 49,
+        title: "Turkish Get-Up",
+        description: "Complex movement that challenges the entire body.",
+        thumbnail: "https://img.youtube.com/vi/0bWRPC49-KI/maxresdefault.jpg",
+        videoId: "0bWRPC49-KI",
+        category: "fullbody",
+        duration: "12:15",
+        difficulty: "Advanced",
+        trainer: "Mike Thurston"
+      }
+    ];
+
+
+    // Current filter
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    // Initialize page
+    window.onload = function() {
+      renderVideos();
+      setupFilterButtons();
+    };
+
+    // Render videos based on current filter and search
+    function renderVideos() {
+      const container = document.getElementById('videosContainer');
+      container.innerHTML = '';
+
+      const filteredVideos = workoutVideos.filter(video => {
+        const matchesCategory = currentFilter === 'all' || video.category === currentFilter;
+        const matchesSearch = searchQuery === '' || 
+                             video.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                             video.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filteredVideos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-10">
+            <i class="fas fa-search text-4xl text-gray-500 mb-3"></i>
+            <p class="text-xl text-gray-400">No videos found matching your criteria</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      filteredVideos.forEach(video => {
+        const videoCard = document.createElement('div');
+        videoCard.className = 'video-card bg-gray-800/90 rounded-xl shadow-2xl border border-gray-700 overflow-hidden';
+        videoCard.innerHTML = `
+          <div class="relative">
+            <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+              <button onclick="playVideo('${video.videoId}', '${video.title}')" class="bg-red-600/90 hover:bg-red-700 text-white rounded-full w-14 h-14 flex items-center justify-center">
+                <i class="fas fa-play text-xl"></i>
+              </button>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+              ${video.duration}
+            </span>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center mb-2">
+              <span class="bg-blue-900/50 text-blue-300 text-xs px-2 py-1 rounded-full">${video.category}</span>
+              <span class="ml-2 text-xs text-gray-400">${video.difficulty}</span>
+            </div>
+            <h3 class="font-bold text-lg mb-1">${video.title}</h3>
+            <p class="text-gray-400 text-sm mb-3">${video.description}</p>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-400">
+                <i class="fas fa-user-circle mr-1"></i> ${video.trainer}
+              </span>
+              <button onclick="saveVideo(${video.id})" class="text-blue-400 hover:text-blue-300">
+                <i class="far fa-bookmark"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(videoCard);
+      });
+    }
+
+    // Setup filter buttons
+    function setupFilterButtons() {
+      const buttons = document.querySelectorAll('.category-filter');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          buttons.forEach(btn => {
+            btn.classList.remove('bg-blue-600/80');
+            btn.classList.add('bg-gray-700/80');
+          });
+          this.classList.remove('bg-gray-700/80');
+          this.classList.add('bg-blue-600/80');
+        });
+      });
+    }
+
+    // Filter videos by category
+    function filterVideos(category) {
+      currentFilter = category;
+      renderVideos();
+    }
+
+    // Search videos
+    function searchVideos() {
+      searchQuery = document.getElementById('searchInput').value.trim();
+      renderVideos();
+    }
+
+    // Reset all filters
+    function resetFilters() {
+      currentFilter = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      
+      const buttons = document.querySelectorAll('.category-filter');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-blue-600/80');
+        btn.classList.add('bg-gray-700/80');
+      });
+      buttons[0].classList.remove('bg-gray-700/80');
+      buttons[0].classList.add('bg-blue-600/80');
+      
+      renderVideos();
+    }
+
+    // Play video in modal
+    function playVideo(videoId, title) {
+      // Create modal
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 bg-black/80 flex items-center justify-center z-50';
+      modal.id = 'videoModal';
+      
+      modal.innerHTML = `
+        <div class="bg-gray-800 rounded-xl p-4 max-w-4xl w-full mx-4">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-white">${title}</h3>
+            <button onclick="closeVideoModal()" class="text-gray-400 hover:text-white">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="relative pb-[56.25%] h-0">
+            <iframe class="absolute top-0 left-0 w-full h-full rounded-lg" 
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                    title="${title}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    // Close video modal
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      if (modal) {
+        document.body.removeChild(modal);
+      }
+    }
+  </script>
+</body>
+</html>

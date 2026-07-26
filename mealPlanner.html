@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner & Nutrition Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .meal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .macro-bar {
+      height: 8px;
+      border-radius: 4px;
+    }
+    .weekly-meal-planner::-webkit-scrollbar {
+      height: 8px;
+    }
+    
+    .weekly-meal-planner::-webkit-scrollbar-track {
+      background: #374151;
+      border-radius: 4px;
+    }
+    
+    .weekly-meal-planner::-webkit-scrollbar-thumb {
+      background: #4B5563;
+      border-radius: 4px;
+    }
+    
+    .weekly-meal-planner::-webkit-scrollbar-thumb:hover {
+      background: #6B7280;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="mb-10">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">
+          Meal Planner & Nutrition Guide
+        </h1>
+        
+        <nav class="flex gap-2">
+          <a href="functionality.html" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition flex items-center">
+            <i class="fas fa-home mr-2"></i> Dashboard
+          </a>
+          <a href="gamifiedWorkout.html" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition flex items-center">
+            <i class="fas fa-dumbbell mr-2"></i> Workouts
+          </a>
+          <a href="caloriecalculator.html" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition flex items-center">
+            <i class="fas fa-calculator mr-2"></i> Calorie Calculator
+          </a>
+        </nav>
+      </div>
+    </header>
+    
+    <!-- Tabs Navigation -->
+    <div class="mb-8">
+      <div class="flex flex-wrap gap-2">
+        <button id="tab-meal-planner" class="tab-button px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+          <i class="fas fa-utensils mr-2"></i> Meal Planner
+        </button>
+        <button id="tab-nutrition-guide" class="tab-button px-5 py-2.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition">
+          <i class="fas fa-apple-alt mr-2"></i> Nutrition Guide
+        </button>
+        <button id="tab-recipes" class="tab-button px-5 py-2.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition">
+          <i class="fas fa-book-open mr-2"></i> Recipes
+        </button>
+      </div>
+    </div>
+    
+    <!-- Meal Planner Tab -->
+    <div id="content-meal-planner" class="tab-content active">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+          <div class="bg-gray-800 rounded-xl p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Daily Nutrition Goals</h2>
+            
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-gray-400">Calories</span>
+                  <span class="text-sm text-gray-400">1850 / 2200 kcal</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                  <div class="bg-indigo-500 h-2 rounded-full" style="width: 84%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-gray-400">Protein</span>
+                  <span class="text-sm text-gray-400">120 / 150 g</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                  <div class="bg-red-500 h-2 rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-gray-400">Carbs</span>
+                  <span class="text-sm text-gray-400">180 / 220 g</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                  <div class="bg-yellow-500 h-2 rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-gray-400">Fats</span>
+                  <span class="text-sm text-gray-400">55 / 70 g</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                  <div class="bg-green-500 h-2 rounded-full" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-6">
+              <button class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+                <i class="fas fa-sync-alt mr-2"></i> Update Goals
+              </button>
+            </div>
+          </div>
+          
+          <div class="bg-gray-800 rounded-xl p-6">
+            <h2 class="text-xl font-semibold mb-4">Quick Add</h2>
+            
+            <div class="space-y-4">
+              <div class="relative">
+                <input type="text" placeholder="Search food..." 
+                      class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-white pl-10">
+                <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-2">
+                <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">
+                  Breakfast
+                </button>
+                <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">
+                  Lunch
+                </button>
+                <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">
+                  Dinner
+                </button>
+                <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">
+                  Snack
+                </button>
+              </div>
+              
+              <button class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+                <i class="fas fa-plus mr-2"></i> Add Food
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+          <div class="bg-gray-800 rounded-xl p-6 mb-6">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-xl font-semibold">Today's Meal Plan</h2>
+              
+              <div class="flex items-center space-x-2">
+                <button class="p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="text-gray-300">May 15, 2023</span>
+                <button class="p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Breakfast -->
+            <div class="mb-8">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-indigo-400">
+                  <i class="fas fa-sun mr-2"></i> Breakfast
+                </h3>
+                <span class="text-sm text-gray-400">450 kcal</span>
+              </div>
+              
+              <div class="space-y-3">
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-egg text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Scrambled Eggs</h4>
+                      <p class="text-xs text-gray-400">3 eggs, 1 tbsp butter</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">280 kcal</p>
+                    <p class="text-xs text-gray-400">P: 21g | C: 2g | F: 21g</p>
+                  </div>
+                </div>
+                
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-bread-slice text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Whole Grain Toast</h4>
+                      <p class="text-xs text-gray-400">2 slices, 1 tbsp butter</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">170 kcal</p>
+                    <p class="text-xs text-gray-400">P: 6g | C: 30g | F: 4g</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Lunch -->
+            <div class="mb-8">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-yellow-400">
+                  <i class="fas fa-cloud-sun mr-2"></i> Lunch
+                </h3>
+                <span class="text-sm text-gray-400">650 kcal</span>
+              </div>
+              
+              <div class="space-y-3">
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-drumstick-bite text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Grilled Chicken Breast</h4>
+                      <p class="text-xs text-gray-400">6 oz, seasoned</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">280 kcal</p>
+                    <p class="text-xs text-gray-400">P: 53g | C: 0g | F: 6g</p>
+                  </div>
+                </div>
+                
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-seedling text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Quinoa Salad</h4>
+                      <p class="text-xs text-gray-400">1 cup, with vegetables</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">370 kcal</p>
+                    <p class="text-xs text-gray-400">P: 12g | C: 58g | F: 10g</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Dinner -->
+            <div class="mb-8">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-red-400">
+                  <i class="fas fa-moon mr-2"></i> Dinner
+                </h3>
+                <span class="text-sm text-gray-400">750 kcal</span>
+              </div>
+              
+              <div class="space-y-3">
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-fish text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Baked Salmon</h4>
+                      <p class="text-xs text-gray-400">6 oz, with lemon and herbs</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">350 kcal</p>
+                    <p class="text-xs text-gray-400">P: 34g | C: 0g | F: 22g</p>
+                  </div>
+                </div>
+                
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-carrot text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Roasted Vegetables</h4>
+                      <p class="text-xs text-gray-400">Broccoli, carrots, bell peppers</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">150 kcal</p>
+                    <p class="text-xs text-gray-400">P: 5g | C: 30g | F: 2g</p>
+                  </div>
+                </div>
+                
+                <div class="flex justify-between items-center p-3 bg-gray-700 rounded-lg">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                      <i class="fas fa-wheat-awn text-indigo-300"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium">Brown Rice</h4>
+                      <p class="text-xs text-gray-400">1 cup, cooked</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium">250 kcal</p>
+                    <p class="text-xs text-gray-400">P: 5g | C: 52g | F: 2g</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Nutrition Guide Tab -->
+    <div id="content-nutrition-guide" class="tab-content hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Food Search -->
+        <div class="lg:col-span-1">
+          <div class="bg-gray-800 rounded-xl p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Food Nutrition Database</h2>
+            <p class="text-gray-400 mb-6">Search for any food to see its nutritional information per 100g serving.</p>
+            
+            <div class="space-y-4">
+              <div class="relative">
+                <input type="text" id="food-search" placeholder="Search for a food (e.g., chicken, rice, apple)" 
+                      class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-white pl-10">
+                <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+              </div>
+              
+              <button id="search-food-btn" class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+                Search
+              </button>
+            </div>
+            
+            <div class="mt-6">
+              <h3 class="font-medium text-gray-300 mb-2">Popular Searches</h3>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="searchFood('chicken breast')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Chicken Breast</button>
+                <button onclick="searchFood('salmon')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Salmon</button>
+                <button onclick="searchFood('tofu')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Tofu</button>
+                <button onclick="searchFood('quinoa')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Quinoa</button>
+                <button onclick="searchFood('greek yogurt')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Greek Yogurt</button>
+                <button onclick="searchFood('sweet potato')" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition">Sweet Potato</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Food Information -->
+        <div class="lg:col-span-2">
+          <div class="bg-gray-800 rounded-xl p-6">
+            <div id="food-result" class="text-gray-400">
+              <div class="text-center py-8">
+                <i class="fas fa-utensils text-4xl text-gray-600 mb-4"></i>
+                <p>Search for a food to see its nutritional information</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Nutrition Information -->
+      <div class="mt-8 bg-gray-800 rounded-xl p-6">
+        <h2 class="text-xl font-semibold mb-4">Essential Nutrients for Muscle Growth</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-bone text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Vitamin D</h3>
+            </div>
+            <p class="text-sm text-gray-400">Essential for bone health and muscle function. Found in fatty fish, egg yolks, and fortified foods.</p>
+          </div>
+          
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-cheese text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Calcium</h3>
+            </div>
+            <p class="text-sm text-gray-400">Important for muscle contractions. Found in dairy products, leafy greens, and fortified foods.</p>
+          </div>
+          
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-leaf text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Magnesium</h3>
+            </div>
+            <p class="text-sm text-gray-400">Helps in muscle relaxation and preventing cramps. Found in nuts, seeds, whole grains, and leafy greens.</p>
+          </div>
+          
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-tint text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Iron</h3>
+            </div>
+            <p class="text-sm text-gray-400">Vital for oxygen transport to muscles. Found in red meat, spinach, lentils, and fortified cereals.</p>
+          </div>
+          
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-seedling text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Zinc</h3>
+            </div>
+            <p class="text-sm text-gray-400">Supports protein synthesis and muscle repair. Found in meat, shellfish, legumes, and seeds.</p>
+          </div>
+          
+          <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-900 flex items-center justify-center mr-3">
+                <i class="fas fa-tint text-indigo-300"></i>
+              </div>
+              <h3 class="font-medium">Water</h3>
+            </div>
+            <p class="text-sm text-gray-400">Crucial for muscle function and recovery. Aim for 8-10 glasses daily, more during intense workouts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Food database with nutritional information per 100g
+  const foodDatabase = {
+    // Protein sources
+    "chicken breast": {
+      calories: 165,
+      protein: 31,
+      carbs: 0,
+      fats: 3.6,
+      category: "Protein",
+      description: "Lean meat, excellent source of high-quality protein with low fat content."
+    },
+    "chicken thigh": {
+      calories: 209,
+      protein: 26,
+      carbs: 0,
+      fats: 10.9,
+      category: "Protein",
+      description: "Higher fat content than breast, but still a good protein source."
+    },
+    "turkey breast": {
+      calories: 157,
+      protein: 29,
+      carbs: 0,
+      fats: 3.5,
+      category: "Protein",
+      description: "Very lean meat with high protein content."
+    },
+    "salmon": {
+      calories: 208,
+      protein: 20,
+      carbs: 0,
+      fats: 13,
+      category: "Protein",
+      description: "Rich in omega-3 fatty acids and high-quality protein."
+    },
+    "tuna": {
+      calories: 144,
+      protein: 30,
+      carbs: 0,
+      fats: 1,
+      category: "Protein",
+      description: "Very high in protein, low in fat, rich in omega-3s."
+    },
+    "beef": {
+      calories: 250,
+      protein: 26,
+      carbs: 0,
+      fats: 17,
+      category: "Protein",
+      description: "Good source of protein, iron, zinc, and B vitamins."
+    },
+    "pork": {
+      calories: 242,
+      protein: 26,
+      carbs: 0,
+      fats: 16,
+      category: "Protein",
+      description: "Good source of protein and various vitamins and minerals."
+    },
+    "eggs": {
+      calories: 155,
+      protein: 13,
+      carbs: 1.1,
+      fats: 11,
+      category: "Protein",
+      description: "Complete protein source with all essential amino acids."
+    },
+    "tofu": {
+      calories: 76,
+      protein: 8,
+      carbs: 2,
+      fats: 4.5,
+      category: "Protein",
+      description: "Plant-based protein source, rich in calcium and iron."
+    },
+    "tempeh": {
+      calories: 193,
+      protein: 19,
+      carbs: 9,
+      fats: 11,
+      category: "Protein",
+      description: "Fermented soy product with high protein content."
+    },
+    "seitan": {
+      calories: 370,
+      protein: 75,
+      carbs: 14,
+      fats: 2,
+      category: "Protein",
+      description: "Very high in protein, made from wheat gluten."
+    },
+    "greek yogurt": {
+      calories: 59,
+      protein: 10,
+      carbs: 3.6,
+      fats: 0.4,
+      category: "Protein",
+      description: "High in protein, calcium, and probiotics."
+    },
+    "cottage cheese": {
+      calories: 98,
+      protein: 11,
+      carbs: 3.4,
+      fats: 4.3,
+      category: "Protein",
+      description: "High in protein, particularly casein protein."
+    },
+    "whey protein": {
+      calories: 400,
+      protein: 80,
+      carbs: 10,
+      fats: 3,
+      category: "Protein",
+      description: "Fast-digesting protein supplement, ideal post-workout."
+    },
+    "casein protein": {
+      calories: 370,
+      protein: 80,
+      carbs: 7,
+      fats: 1,
+      category: "Protein",
+      description: "Slow-digesting protein supplement, good before bed."
+    },
+    "lentils": {
+      calories: 116,
+      protein: 9,
+      carbs: 20,
+      fats: 0.4,
+      category: "Protein",
+      description: "Plant-based protein source, high in fiber and iron."
+    },
+    "chickpeas": {
+      calories: 164,
+      protein: 8.9,
+      carbs: 27,
+      fats: 2.6,
+      category: "Protein",
+      description: "Good source of plant protein and fiber."
+    },
+    "black beans": {
+      calories: 132,
+      protein: 8.9,
+      carbs: 23.7,
+      fats: 0.5,
+      category: "Protein",
+      description: "Plant-based protein with fiber and antioxidants."
+    },
+    "soy chunks": {
+      calories: 345,
+      protein: 52,
+      carbs: 33,
+      fats: 1,
+      category: "Protein",
+      description: "Very high in plant protein, low in fat."
+    },
+    "paneer": {
+      calories: 265,
+      protein: 18.3,
+      carbs: 3.6,
+      fats: 20.8,
+      category: "Protein",
+      description: "Indian cottage cheese, good source of protein and calcium."
+    },
+    
+    // Carbohydrate sources
+    "rice": {
+      calories: 130,
+      protein: 2.7,
+      carbs: 28,
+      fats: 0.3,
+      category: "Carbs",
+      description: "Basic carbohydrate source, easily digestible."
+    },
+    "brown rice": {
+      calories: 112,
+      protein: 2.6,
+      carbs: 23,
+      fats: 0.9,
+      category: "Carbs",
+      description: "Whole grain with more fiber than white rice."
+    },
+    "quinoa": {
+      calories: 120,
+      protein: 4.4,
+      carbs: 21.3,
+      fats: 1.9,
+      category: "Carbs",
+      description: "Complete protein source with all essential amino acids."
+    },
+    "oats": {
+      calories: 389,
+      protein: 16.9,
+      carbs: 66.3,
+      fats: 6.9,
+      category: "Carbs",
+      description: "Rich in fiber and provides sustained energy."
+    },
+    "sweet potato": {
+      calories: 86,
+      protein: 1.6,
+      carbs: 20.1,
+      fats: 0.1,
+      category: "Carbs",
+      description: "Complex carbs with vitamins and antioxidants."
+    },
+    "potato": {
+      calories: 77,
+      protein: 2,
+      carbs: 17,
+      fats: 0.1,
+      category: "Carbs",
+      description: "Good source of carbs, potassium, and vitamin C."
+    },
+    "bread": {
+      calories: 265,
+      protein: 9,
+      carbs: 49,
+      fats: 3.2,
+      category: "Carbs",
+      description: "Basic carbohydrate source, varies by type."
+    },
+    "pasta": {
+      calories: 131,
+      protein: 5,
+      carbs: 25,
+      fats: 1.1,
+      category: "Carbs",
+      description: "High in carbs, moderate protein content."
+    },
+    "banana": {
+      calories: 89,
+      protein: 1.1,
+      carbs: 22.8,
+      fats: 0.3,
+      category: "Carbs",
+      description: "Quick energy source, rich in potassium."
+    },
+    "apple": {
+      calories: 52,
+      protein: 0.3,
+      carbs: 13.8,
+      fats: 0.2,
+      category: "Carbs",
+      description: "Contains fiber and various antioxidants."
+    },
+    
+    // Fat sources
+    "avocado": {
+      calories: 160,
+      protein: 2,
+      carbs: 8.5,
+      fats: 14.7,
+      category: "Fats",
+      description: "Rich in healthy monounsaturated fats and fiber."
+    },
+    "almonds": {
+      calories: 579,
+      protein: 21.2,
+      carbs: 21.7,
+      fats: 49.9,
+      category: "Fats",
+      description: "Good source of healthy fats, protein, and vitamin E."
+    },
+    "walnuts": {
+      calories: 654,
+      protein: 15.2,
+      carbs: 13.7,
+      fats: 65.2,
+      category: "Fats",
+      description: "Rich in omega-3 fatty acids and antioxidants."
+    },
+    "olive oil": {
+      calories: 884,
+      protein: 0,
+      carbs: 0,
+      fats: 100,
+      category: "Fats",
+      description: "Healthy monounsaturated fat source."
+    },
+    "coconut oil": {
+      calories: 862,
+      protein: 0,
+      carbs: 0,
+      fats: 100,
+      category: "Fats",
+      description: "Contains medium-chain triglycerides (MCTs)."
+    },
+    "chia seeds": {
+      calories: 486,
+      protein: 16.5,
+      carbs: 42.1,
+      fats: 30.7,
+      category: "Fats",
+      description: "Rich in omega-3 fatty acids, fiber, and protein."
+    },
+    "flaxseed": {
+      calories: 534,
+      protein: 18.3,
+      carbs: 28.9,
+      fats: 42.2,
+      category: "Fats",
+      description: "High in omega-3 fatty acids and lignans."
+    },
+    "peanut butter": {
+      calories: 588,
+      protein: 25,
+      carbs: 20,
+      fats: 50,
+      category: "Fats",
+      description: "Good source of protein and healthy fats."
+    },
+    
+    // Vegetables
+    "spinach": {
+      calories: 23,
+      protein: 2.9,
+      carbs: 3.6,
+      fats: 0.4,
+      category: "Vegetables",
+      description: "Nutrient-dense leafy green, high in iron and vitamins."
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Sample meal data
+    const mealData = [
+      {
+        date: "12",
+        day: "Wed",
+        meals: [
+          {
+            type: "Breakfast",
+            items: [
+              { category: "Carbs", name: "Bread" },
+              { category: "Main", name: "Eggs" },
+              { category: "Side", name: "Fruit" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "13",
+        day: "Thu",
+        meals: [
+          {
+            type: "Dinner",
+            items: [
+              { category: "Carbs", name: "Bread" },
+              { category: "Main", name: "Seafood" },
+              { category: "Soup", name: "Soup" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "14",
+        day: "Fri",
+        meals: [
+          {
+            type: "Dinner",
+            items: [
+              { category: "Carbs", name: "Rice" },
+              { category: "Main", name: "Meat" },
+              { category: "Side", name: "Salad" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "15",
+        day: "Sat",
+        meals: [
+          {
+            type: "Dinner",
+            items: [
+              { category: "Carbs", name: "Rice" },
+              { category: "Main", name: "Seafood" },
+              { category: "Side", name: "Salad" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "16",
+        day: "Sun",
+        meals: [
+          {
+            type: "Breakfast",
+            items: [
+              { category: "Carbs", name: "Bread" },
+              { category: "Main", name: "Eggs" },
+              { category: "Side", name: "Fruit" }
+            ]
+          },
+          {
+            type: "Lunch",
+            items: [
+              { category: "Carbs", name: "Pasta" },
+              { category: "Main", name: "Chicken" },
+              { category: "Side", name: "Vegetables" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "17",
+        day: "Mon",
+        meals: [
+          {
+            type: "Dinner",
+            items: [
+              { category: "Carbs", name: "Quinoa" },
+              { category: "Main", name: "Fish" },
+              { category: "Side", name: "Roasted Vegetables" }
+            ]
+          }
+        ]
+      },
+      {
+        date: "18",
+        day: "Tue",
+        meals: [
+          {
+            type: "Lunch",
+            items: [
+              { category: "Carbs", name: "Sweet Potato" },
+              { category: "Main", name: "Turkey" },
+              { category: "Side", name: "Green Beans" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Function to get category badge class
+    function getCategoryBadgeClass(category) {
+      switch(category.toLowerCase()) {
+        case 'carbs':
+          return 'bg-amber-100 text-amber-800';
+        case 'main':
+          return 'bg-red-100 text-red-800';
+        case 'side':
+          return 'bg-green-100 text-green-800';
+        case 'soup':
+          return 'bg-blue-100 text-blue-800';
+        default:
+          return 'bg-gray-100 text-gray-800';
+      }
+    }
+
+    // Function to render meal planner
+    function renderMealPlanner() {
+      const container = document.querySelector('.weekly-meal-planner');
+      container.innerHTML = '';
+      
+      mealData.forEach(dayData => {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'bg-gray-700 rounded-lg overflow-hidden';
+        
+        let mealsHTML = '';
+        dayData.meals.forEach(meal => {
+          let itemsHTML = '';
+          meal.items.forEach(item => {
+            itemsHTML += `
+              <div class="flex items-center mb-1">
+                <span class="px-2 py-0.5 rounded-full text-xs ${getCategoryBadgeClass(item.category)} mr-2">${item.category}</span>
+                <span class="text-white">${item.name}</span>
+              </div>
+            `;
+          });
+          
+          mealsHTML += `
+            <div class="mb-3">
+              <h4 class="text-gray-400 text-sm mb-2">${meal.type}</h4>
+              ${itemsHTML}
+            </div>
+          `;
+        });
+        
+        dayElement.innerHTML = `
+          <div class="flex">
+            <div class="w-16 bg-gray-800 p-3 flex flex-col items-center justify-center">
+              <span class="text-lg font-bold ${dayData.day === 'Sat' || dayData.day === 'Sun' ? 'text-blue-400' : 'text-white'}">${dayData.date}</span>
+              <span class="text-xs text-gray-400">${dayData.day}</span>
+            </div>
+            <div class="flex-1 p-4">
+              ${mealsHTML}
+              <div class="flex justify-end space-x-2">
+                <button class="p-1 rounded-full bg-gray-600 hover:bg-gray-500 transition">
+                  <i class="fas fa-plus text-xs"></i>
+                </button>
+                <button class="p-1 rounded-full bg-gray-600 hover:bg-gray-500 transition">
+                  <i class="fas fa-pen text-xs"></i>
+                </button>
+                <button class="p-1 rounded-full bg-gray-600 hover:bg-gray-500 transition">
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        container.appendChild(dayElement);
+      });
+    }
+
+    // Add meal to planner
+    window.addMealToPlanner = function(date, mealType, foodItem, category) {
+      // Find the day
+      const dayIndex = mealData.findIndex(day => day.date === date);
+      
+      if (dayIndex === -1) {
+        // Day not found, create new day
+        mealData.push({
+          date: date,
+          day: new Date(2023, 3, parseInt(date)).toLocaleString('en-US', {weekday: 'short'}),
+          meals: [{
+            type: mealType,
+            items: [{
+              category: category,
+              name: foodItem
+            }]
+          }]
+        });
+      } else {
+        // Day found, check if meal type exists
+        const mealIndex = mealData[dayIndex].meals.findIndex(meal => meal.type === mealType);
+        
+        if (mealIndex === -1) {
+          // Meal type not found, create new meal
+          mealData[dayIndex].meals.push({
+            type: mealType,
+            items: [{
+              category: category,
+              name: foodItem
+            }]
+          });
+        } else {
+          // Meal type found, add item
+          mealData[dayIndex].meals[mealIndex].items.push({
+            category: category,
+            name: foodItem
+          });
+        }
+      }
+      
+      // Re-render the planner
+      renderMealPlanner();
+    }
+
+    // Initialize the meal planner
+    renderMealPlanner();
+  });
+</script>
+</body>
+</html>
+

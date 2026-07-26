@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workout Plans & Progress Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .progress-ring {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .animate-pulse-slow {
+      animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .workout-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-gray-300 from-gray-900 via-gray-800 to-gray-900 text-gray-100 min-h-screen p-6 font-sans">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- Header with Navigation -->
+    <header class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <h1 class="text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-green-600 tracking-wide py-4">🏋️‍♂️ Workout Plans</h1>
+      
+      <nav class="flex gap-2">
+        <a href="functionality.html" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-home mr-2"></i> Dashboard
+        </a>
+        <a href="dailyChallenges.html" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-trophy mr-2"></i> Challenges
+        </a>
+        <a href="settings.html" class="px-4 py-2 bg-gray-800/80 hover:bg-gray-700/80 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-cog mr-2"></i> Settings
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Column - Progress Tracker -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- Goal Setting -->
+        <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-blue-500 transition-all duration-300">
+          <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-300">Set Your Goals</h2>
+          <label for="stepsGoalInput" class="block mb-2 text-sm font-medium text-gray-300">Steps Goal:</label>
+          <input type="number" id="stepsGoalInput" placeholder="Enter steps goal"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          
+          <label for="workoutsGoalInput" class="block mt-4 mb-2 text-sm font-medium text-gray-300">Workouts Goal:</label>
+          <input type="number" id="workoutsGoalInput" placeholder="Enter workouts goal"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          
+          <label for="caloriesGoalInput" class="block mt-4 mb-2 text-sm font-medium text-gray-300">Calories Goal:</label>
+          <input type="number" id="caloriesGoalInput" placeholder="Enter calories goal"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          
+          <button onclick="setGoals()"
+                  class="mt-4 px-5 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-medium rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 w-full">Set Goals</button>
+        </div>
+
+        <!-- Update Progress -->
+        <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-green-500 transition-all duration-300">
+          <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-300">Update Your Progress</h2>
+          
+          <label for="stepsInput" class="block mb-2 text-sm font-medium text-gray-300">Steps Taken:</label>
+          <input type="number" id="stepsInput" placeholder="Enter steps taken"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+
+          <label for="exercisesInput" class="block mt-4 mb-2 text-sm font-medium text-gray-300">Workouts Completed:</label>
+          <input type="number" id="exercisesInput" placeholder="Enter workouts completed"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          
+          <label for="caloriesInput" class="block mt-4 mb-2 text-sm font-medium text-gray-300">Calories Burned:</label>
+          <input type="number" id="caloriesInput" placeholder="Enter calories burned"
+                class="w-full p-3 rounded-lg bg-gray-900/80 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition duration-200">
+          
+          <button onclick="updateProgress()"
+                  class="mt-4 px-5 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-medium rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 w-full">Update Progress</button>
+        </div>
+
+        <!-- Progress Summary -->
+        <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-purple-500 transition-all duration-300">
+          <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-fuchsia-300">Progress Summary</h2>
+          
+          <!-- Circular Progress Charts -->
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="flex flex-col items-center">
+              <div class="relative w-20 h-20">
+                <svg class="w-full h-full">
+                  <circle cx="40" cy="40" r="35" fill="none" stroke="#374151" stroke-width="5"></circle>
+                  <circle id="stepsCircle" cx="40" cy="40" r="35" fill="none" stroke="#10B981" stroke-width="5" 
+                          stroke-dasharray="220" stroke-dashoffset="220" class="progress-ring"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <span id="stepsPercent" class="text-lg font-bold">0%</span>
+                </div>
+              </div>
+              <span class="text-xs mt-1 text-gray-300">Steps</span>
+            </div>
+            
+            <div class="flex flex-col items-center">
+              <div class="relative w-20 h-20">
+                <svg class="w-full h-full">
+                  <circle cx="40" cy="40" r="35" fill="none" stroke="#374151" stroke-width="5"></circle>
+                  <circle id="workoutsCircle" cx="40" cy="40" r="35" fill="none" stroke="#3B82F6" stroke-width="5" 
+                          stroke-dasharray="220" stroke-dashoffset="220" class="progress-ring"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <span id="workoutsPercent" class="text-lg font-bold">0%</span>
+                </div>
+              </div>
+              <span class="text-xs mt-1 text-gray-300">Workouts</span>
+            </div>
+            
+            <div class="flex flex-col items-center">
+              <div class="relative w-20 h-20">
+                <svg class="w-full h-full">
+                  <circle cx="40" cy="40" r="35" fill="none" stroke="#374151" stroke-width="5"></circle>
+                  <circle id="caloriesCircle" cx="40" cy="40" r="35" fill="none" stroke="#EC4899" stroke-width="5" 
+                          stroke-dasharray="220" stroke-dashoffset="220" class="progress-ring"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <span id="caloriesPercent" class="text-lg font-bold">0%</span>
+                </div>
+              </div>
+              <span class="text-xs mt-1 text-gray-300">Calories</span>
+            </div>
+          </div>
+          
+          <ul class="space-y-3 text-lg">
+            <li class="flex items-center">🔥 <span class="ml-2">Calories Burned:</span> <span id="caloriesBurned" class="ml-auto font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400">0.00</span> <span class="ml-1">kcal</span></li>
+            <li class="flex items-center">👣 <span class="ml-2">Steps Taken:</span> <span id="stepsTaken" class="ml-auto font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-400">0</span></li>
+            <li class="flex items-center">💪 <span class="ml-2">Workouts Completed:</span> <span id="workoutsCompleted" class="ml-auto font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400">0</span></li>
+            <li class="flex items-center">🏅 <span class="ml-2">Points Earned:</span> <span id="pointsEarned" class="ml-auto font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">0</span></li>
+          </ul>
+          <p id="achievementStatus" class="mt-4 text-lg font-medium text-center py-2 rounded-lg bg-gray-900/50 border border-gray-700 transition-all duration-300">Keep going! You're almost there!</p>
+        </div>
+
+        <!-- Milestones -->
+        <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-pink-500 transition-all duration-300">
+          <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-rose-300">Milestones</h2>
+          <p id="milestoneMessage" class="text-xl font-bold text-center text-white mb-3"></p>
+          <div id="milestoneSymbol" class="text-6xl mt-2 text-center animate-bounce"></div>
+          
+          <!-- Milestone Progress Bar -->
+          <div class="mt-4">
+            <div class="flex justify-between text-xs mb-1">
+              <span>Bronze</span>
+              <span>Silver</span>
+              <span>Gold</span>
+              <span>Platinum</span>
+              <span>Diamond</span>
+            </div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div id="milestoneProgress" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-white" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Workout Plans -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Workout Categories -->
+        <div class="bg-gray-800/90 p-6 rounded-xl shadow-2xl border border-gray-700 transition-all duration-300">
+          <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Workout Categories</h2>
+          
+          <div class="flex overflow-x-auto pb-2 gap-3">
+            <button onclick="filterWorkouts('all')" class="workout-filter active whitespace-nowrap px-4 py-2 bg-blue-600/80 hover:bg-blue-700 rounded-lg transition-colors">
+              All Workouts
+            </button>
+            <button onclick="filterWorkouts('strength')" class="workout-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+              Strength Training
+            </button>
+            <button onclick="filterWorkouts('cardio')" class="workout-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+              Cardio
+            </button>
+            <button onclick="filterWorkouts('flexibility')" class="workout-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+              Flexibility
+            </button>
+            <button onclick="filterWorkouts('hiit')" class="workout-filter whitespace-nowrap px-4 py-2 bg-gray-700/80 hover:bg-gray-600 rounded-lg transition-colors">
+              HIIT
+            </button>
+          </div>
+        </div>
+        
+        <!-- Workout Plans -->
+        <div id="workoutPlans" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Workout cards will be dynamically added here -->
+        </div>
+        
+        <!-- Workout Details Modal -->
+        <div id="workoutModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+          <div class="bg-gray-800 rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+              <h3 id="modalTitle" class="text-2xl font-bold text-white">Workout Details</h3>
+              <button onclick="closeWorkoutModal()" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+            
+            <div id="modalContent" class="space-y-4">
+              <!-- Workout details will be added here -->
+            </div>
+            
+            <div class="mt-6 flex gap-3">
+              <button id="startWorkoutBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg transition-colors flex items-center justify-center">
+                <i class="fas fa-play mr-2"></i> Start Workout
+              </button>
+              <button onclick="closeWorkoutModal()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 rounded-lg transition-colors">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Active Workout Modal -->
+        <div id="activeWorkoutModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+          <div class="bg-gray-800 rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+              <h3 id="activeWorkoutTitle" class="text-2xl font-bold text-white">Active Workout</h3>
+              <button onclick="closeActiveWorkoutModal()" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+            
+            <div id="activeWorkoutContent" class="space-y-4">
+              <!-- Active workout details will be added here -->
+            </div>
+            
+            <div class="mt-6 flex gap-3">
+              <button id="pauseWorkoutBtn" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-lg transition-colors flex items-center justify-center">
+                <i class="fas fa-pause mr-2"></i> Pause
+              </button>
+              <button id="resumeWorkoutBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg transition-colors flex items-center justify-center hidden">
+                <i class="fas fa-play mr-2"></i> Resume
+              </button>
+              <button id="finishWorkoutBtn" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg transition-colors flex items-center justify-center">
+                <i class="fas fa-check mr-2"></i> Finish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let stepsGoal = 0;
+    let workoutsGoal = 0;
+    let caloriesGoal = 0;
+    let points = 0;
+
+    function setGoals() {
+      stepsGoal = parseInt(document.getElementById("stepsGoalInput").value) || 0;
+      workoutsGoal = parseInt(document.getElementById("workoutsGoalInput").value) || 0;
+      caloriesGoal = parseInt(document.getElementById("caloriesGoalInput").value) || 0;
+      alert("Goals set successfully!");
+    }
+
+    function updateProgress() {
+      const stepsTaken = parseInt(document.getElementById("stepsInput").value) || 0;
+      const workoutsCompleted = parseInt(document.getElementById("exercisesInput").value) || 0;
+      const caloriesBurned = (stepsTaken * 0.04) + (workoutsCompleted * 50);
+
+      document.getElementById("caloriesBurned").textContent = caloriesBurned.toFixed(2);
+      document.getElementById("stepsTaken").textContent = stepsTaken;
+      document.getElementById("workoutsCompleted").textContent = workoutsCompleted;
+
+      const achievementStatus = document.getElementById("achievementStatus");
+
+      if (stepsTaken >= stepsGoal && workoutsCompleted >= workoutsGoal) {
+        achievementStatus.textContent = "🎉 Congratulations! You've achieved your goals!";
+        achievementStatus.classList.remove("text-blue-400");
+        achievementStatus.classList.add("text-green-400", "border-green-500", "bg-green-900/20");
+
+        points += 100;
+        document.getElementById("pointsEarned").textContent = points;
+      } else {
+        achievementStatus.textContent = "Keep going! You're almost there!";
+        achievementStatus.classList.remove("text-green-400", "border-green-500", "bg-green-900/20");
+        achievementStatus.classList.add("text-blue-400");
+      }
+
+      updateMilestone(points);
+    }
+
+    function updateMilestone(points) {
+      const milestoneMessage = document.getElementById('milestoneMessage');
+      const milestoneSymbol = document.getElementById('milestoneSymbol');
+      let milestoneText = '';
+
+      if (points >= 6000) milestoneText = 'Heroic 🏆';
+      else if (points >= 4500) milestoneText = 'Diamond 💎';
+      else if (points >= 3500) milestoneText = 'Platinum 🔹';
+      else if (points >= 2500) milestoneText = 'Gold 🥇';
+      else if (points >= 1500) milestoneText = 'Silver 🥈';
+      else if (points >= 500) milestoneText = 'Bronze 🥉';
+
+      if (milestoneText) {
+        milestoneMessage.textContent = `You have reached ${milestoneText.split(' ')[0]}!`;
+        milestoneSymbol.textContent = milestoneText.split(' ')[1];
+        generateShareMessage(milestoneText.split(' ')[0]);
+      } else {
+        milestoneMessage.textContent = 'Keep going to reach your first milestone!';
+        milestoneSymbol.textContent = '';
+        generateShareMessage('a new');
+      }
+    }
+
+    function generateShareMessage(milestone) {
+      const message = `I just unlocked the ${milestone} milestone in my workout tracker! 💪 #FitnessGoals #MilestoneAchieved`;
+      const encodedMessage = encodeURIComponent(message);
+      const currentUrl = encodeURIComponent(window.location.href);
+
+      document.getElementById("shareText").textContent = message;
+
+      document.getElementById("facebookShare").href =
+        `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}&quote=${encodedMessage}`;
+      document.getElementById("linkedinShare").href =
+        `https://www.linkedin.com/sharing/share-offsite/?url=${currentUrl}&summary=${encodedMessage}`;
+      document.getElementById("twitterShare").href =
+        `https://twitter.com/intent/tweet?text=${encodedMessage}&url=${currentUrl}`;
+    }
+
+    function copyToClipboard() {
+      const text = document.getElementById("shareText").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied to clipboard! You can now paste it on Instagram 📸");
+      });
+    }
+
+    window.onload = () => {
+      generateShareMessage('a new');
+    };
+  </script>
+</body>
+</html>

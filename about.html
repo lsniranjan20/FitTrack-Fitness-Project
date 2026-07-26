@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Fit-Track</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            secondary: '#10b981',
+            accent: '#f59e0b',
+          },
+          animation: {
+            'bounce-slow': 'bounce 3s infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .team-card:hover {
+      transform: translateY(-10px);
+    }
+    .feature-card:hover {
+      transform: scale(1.03);
+    }
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans leading-relaxed">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md shadow-lg">
+    <div class="container mx-auto px-6 py-3">
+      <div class="flex justify-between items-center">
+        <a href="index.html" class="flex items-center space-x-2">
+          <i class="fas fa-dumbbell text-2xl text-indigo-500"></i>
+          <span class="text-xl font-bold">Fitness<span class="text-indigo-500">Track</span></span>
+        </a>
+        <div class="hidden md:flex space-x-8">
+          <a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a>
+          <a href="blogs.html" class="text-gray-300 hover:text-white transition-colors">Blog</a>
+          <a href="about.html" class="text-indigo-400 border-b-2 border-indigo-400 pb-1">About Us</a>
+          <a href="contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+        </div>
+        <div class="md:hidden">
+          <button id="mobile-menu-button" class="text-gray-300 hover:text-white">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 p-4">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a>
+        <a href="blogs.html" class="text-gray-300 hover:text-white transition-colors">Blog</a>
+        <a href="about.html" class="text-indigo-400">About Us</a>
+        <a href="contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-gradient-to-r from-blue-800 to-purple-800 pt-32 pb-20 px-6 text-center shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-30"></div>
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center opacity-20"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">About <span class="gradient-text bg-gradient-to-r from-indigo-400 to-purple-500">Fit-Track</span></h1>
+      <p class="text-xl md:text-2xl mb-8 text-gray-200">We're transforming fitness into an engaging journey with gamification, challenges, and community support.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#team" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full hover:bg-indigo-700 transition-colors shadow-lg">Meet Our Team</a>
+        <a href="#features" class="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-indigo-800 transition-colors shadow-lg">Explore Features</a>
+      </div>
+      <div class="scroll-indicator absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white opacity-80">
+        <i class="fas fa-chevron-down text-2xl"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Our Mission -->
+  <section class="py-20 px-6 bg-gray-800">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-8 inline-block relative">
+        Our Mission
+        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-indigo-500"></span>
+      </h2>
+      <p class="text-xl text-gray-300 leading-relaxed mb-10">
+        At Fitness Gamified, we believe fitness should be fun, engaging, and rewarding. Our mission is to transform the way people approach their health journey by incorporating game mechanics into everyday fitness activities.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all">
+          <div class="bg-indigo-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-gamepad text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Gamification</h3>
+          <p class="text-gray-300">Transform fitness into an exciting game with points, levels, and rewards.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all">
+          <div class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-users text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Community</h3>
+          <p class="text-gray-300">Build connections with like-minded individuals on similar fitness journeys.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all">
+          <div class="bg-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-chart-line text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Progress</h3>
+          <p class="text-gray-300">Track your fitness journey with intuitive visualizations and metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet Our Team -->
+  <section id="team" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-2 text-center">Meet Our Team</h2>
+      <p class="text-center text-gray-400 mb-12">The passionate minds behind Fitness Gamified</p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Raj -->
+        <div class="team-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Raj Kushwaha" class="w-full h-full object-cover object-center">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-1">Raj Kushwaha</h3>
+            <p class="text-indigo-400 text-sm mb-3">Web Development Lead</p>
+            <p class="text-gray-400 text-sm mb-4">Web enthusiast with a passion for creating interactive user experiences.</p>
+            <div class="flex space-x-3">
+              <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-linkedin text-lg"></i>
+              </a>
+              <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-github text-lg"></i>
+              </a>
+              <a href="mailto:raj@example.com" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fas fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ravi -->
+        <div class="team-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ravi Yadav" class="w-full h-full object-cover object-center">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-1">Ravi Yadav</h3>
+            <p class="text-indigo-400 text-sm mb-3">Front-End Developer</p>
+            <p class="text-gray-400 text-sm mb-4">Specializes in creating responsive and intuitive user interfaces.</p>
+            <div class="flex space-x-3">
+              <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-linkedin text-lg"></i>
+              </a>
+              <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-github text-lg"></i>
+              </a>
+              <a href="mailto:ravi@example.com" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fas fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vivek -->
+        <div class="team-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Vivek Raj" class="w-full h-full object-cover object-center">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-1">Vivek Raj</h3>
+            <p class="text-indigo-400 text-sm mb-3">UI/UX Designer</p>
+            <p class="text-gray-400 text-sm mb-4">Creative designer focused on crafting engaging user experiences.</p>
+            <div class="flex space-x-3">
+              <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-linkedin text-lg"></i>
+              </a>
+              <a href="https://dribbble.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-dribbble text-lg"></i>
+              </a>
+              <a href="mailto:vivek@example.com" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fas fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Kirti -->
+        <div class="team-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Kirti Anurag" class="w-full h-full object-cover object-center">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-1">Kirti Anurag</h3>
+            <p class="text-indigo-400 text-sm mb-3">Fitness Tech Specialist</p>
+            <p class="text-gray-400 text-sm mb-4">Combines fitness expertise with technical knowledge to build effective solutions.</p>
+            <div class="flex space-x-3">
+              <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-linkedin text-lg"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fab fa-twitter text-lg"></i>
+              </a>
+              <a href="mailto:kirti@example.com" class="text-gray-400 hover:text-indigo-400 transition-colors">
+                <i class="fas fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Features -->
+  <section id="features" class="p-8 bg-gradient-to-br from-indigo-900 to-purple-900 mt-10 rounded-3xl shadow-xl mx-4 md:mx-12 lg:mx-20">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-center text-white">Platform Features & Functionality</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-indigo-400 mb-4">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Progress Tracking</h3>
+          <p class="text-gray-300">Monitor your daily fitness metrics including steps, workouts, and calories burned with intuitive visualizations.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-green-400 mb-4">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Personalized Goals</h3>
+          <p class="text-gray-300">Set custom fitness targets and unlock achievement milestones with visual feedback and celebrations.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-yellow-400 mb-4">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Gamification Engine</h3>
+          <p class="text-gray-300">Earn points, badges, and ranks as you progress, motivating you to stay on track.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-blue-400 mb-4">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Motivational Popups</h3>
+          <p class="text-gray-300">Receive daily reminders and motivational messages to keep you inspired.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-pink-400 mb-4">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Fitness Journal</h3>
+          <p class="text-gray-300">Track your habits, reflections, and progress in a personal fitness journal.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-teal-400 mb-4">
+            <i class="fas fa-question-circle"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Fitness Quizzes</h3>
+          <p class="text-gray-300">Access interactive quizzes and wellness tools to enhance your fitness knowledge.</p>
+        </div>
+        
+        <div class="feature-card bg-gray-800 bg-opacity-50 backdrop-blur-sm p-6 rounded-xl shadow-lg transition-all duration-300">
+          <div class="text-4xl text-cyan-400 mb-4">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-white">Social Media Integration</h3>
+          <p class="text-gray-300">Share your achievements and progress on social media platforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy -->
+  <section class="p-8 mt-10">
+    <h2 class="text-3xl font-bold mb-4 text-red-400">Privacy & Data Policy</h2>
+    <p class="text-gray-300 mb-4">
+      We value your privacy. All data you input remains locally stored unless you choose to connect with our server.
+      Your activity and milestones are not tracked or shared without your permission.
+    </p>
+    <p class="text-gray-300">
+      By using our platform, you agree to responsible data practices and consent to receive motivational updates if you opt-in.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-center p-4 mt-12 text-sm text-gray-400">
+    &copy; 2025 Fitness Gamified. Built by 2nd-year Web Dev students from B.Tech.
+  </footer>
+
+</body>
+</html>

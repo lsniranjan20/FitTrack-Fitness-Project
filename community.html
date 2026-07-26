@@ -1,0 +1,255 @@
+<?php
+// Include authentication check
+require_once 'auth_check.php';
+?>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Community Support & Sharing - User Reports</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  body.dark {
+    background-color: #121212;
+    color: #e0e7ff;
+  }
+  
+  .section-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .section-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(92, 106, 196, 0.2);
+  }
+  
+  body.dark .section-card {
+    background-color: #1f1f1f;
+    box-shadow: 0 10px 20px rgba(31, 31, 31, 0.85);
+  }
+  
+  .avatar {
+    transition: transform 0.3s ease;
+  }
+  
+  .avatar:hover {
+    transform: scale(1.1);
+  }
+  
+  .post-content {
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body class="dark">
+<header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 shadow-lg">
+  <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+    <h1 class="text-2xl font-bold mb-2 md:mb-0">
+      <i class="fas fa-users mr-2"></i> Community & Sharing
+    </h1>
+    <nav aria-label="Primary navigation">
+      <div class="flex gap-3">
+        <a href="functionality.php" class="px-4 py-2 bg-indigo-700/80 hover:bg-indigo-800 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-home mr-2"></i> Dashboard
+        </a>
+        <a href="progressTracking.html" class="px-4 py-2 bg-indigo-700/80 hover:bg-indigo-800 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-chart-line mr-2"></i> Progress
+        </a>
+        <a href="settings.html" class="px-4 py-2 bg-indigo-700/80 hover:bg-indigo-800 rounded-lg transition-all duration-300 flex items-center">
+          <i class="fas fa-cog mr-2"></i> Settings
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container mx-auto px-4 py-8 flex-grow">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Left Column -->
+    <div class="md:col-span-2">
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 section-card" aria-labelledby="community-feed-title">
+        <h2 id="community-feed-title" class="text-xl font-bold mb-4 pb-2 border-b-2 border-indigo-500 flex items-center">
+          <i class="fas fa-stream text-indigo-500 mr-2"></i> Community Feed
+        </h2>
+        <div class="community-feed space-y-4" role="list" aria-live="polite" aria-relevant="additions">
+          <article role="listitem" class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="post-header flex items-center gap-3 mb-2">
+              <img src="https://i.pravatar.cc/40?img=5" alt="Avatar of Alice" class="avatar w-10 h-10 rounded-full border-2 border-indigo-500" />
+              <div>
+                <span class="post-user font-semibold text-indigo-600 dark:text-indigo-400">Alice</span>
+                <time datetime="2024-04-20T15:00" class="post-time block text-xs text-gray-500 dark:text-gray-400">Apr 20, 2024</time>
+              </div>
+              <div class="ml-auto flex items-center gap-2">
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-heart"></i> <span class="text-xs">12</span>
+                </button>
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-comment"></i> <span class="text-xs">3</span>
+                </button>
+              </div>
+            </div>
+            <div class="post-content">Just hit level 8 in my progress! Feeling great about it 🎉</div>
+          </article>
+          
+          <article role="listitem" class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="post-header flex items-center gap-3 mb-2">
+              <img src="https://i.pravatar.cc/40?img=7" alt="Avatar of Bob" class="avatar w-10 h-10 rounded-full border-2 border-indigo-500" />
+              <div>
+                <span class="post-user font-semibold text-indigo-600 dark:text-indigo-400">Bob</span>
+                <time datetime="2024-04-21T12:30" class="post-time block text-xs text-gray-500 dark:text-gray-400">Apr 21, 2024</time>
+              </div>
+              <div class="ml-auto flex items-center gap-2">
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-heart"></i> <span class="text-xs">8</span>
+                </button>
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-comment"></i> <span class="text-xs">2</span>
+                </button>
+              </div>
+            </div>
+            <div class="post-content">Thanks to this community, I solved some tough challenges recently! Keep pushing everyone 💪</div>
+          </article>
+          
+          <article role="listitem" class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="post-header flex items-center gap-3 mb-2">
+              <img src="https://i.pravatar.cc/40?img=10" alt="Avatar of Clara" class="avatar w-10 h-10 rounded-full border-2 border-indigo-500" />
+              <div>
+                <span class="post-user font-semibold text-indigo-600 dark:text-indigo-400">Clara</span>
+                <time datetime="2024-04-22T09:15" class="post-time block text-xs text-gray-500 dark:text-gray-400">Apr 22, 2024</time>
+              </div>
+              <div class="ml-auto flex items-center gap-2">
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-heart"></i> <span class="text-xs">15</span>
+                </button>
+                <button class="text-gray-400 hover:text-indigo-500 transition-colors">
+                  <i class="far fa-comment"></i> <span class="text-xs">5</span>
+                </button>
+              </div>
+            </div>
+            <div class="post-content">Does anyone have tips for improving React skills? Appreciate any advice! ✨</div>
+          </article>
+        </div>
+        
+        <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+          <form class="flex gap-3">
+            <input type="text" placeholder="Share your thoughts..." class="flex-grow p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors">
+              <i class="fas fa-paper-plane mr-1"></i> Post
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+    
+    <!-- Right Column -->
+    <div>
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 section-card" aria-labelledby="share-report-title">
+        <h2 id="share-report-title" class="text-xl font-bold mb-4 pb-2 border-b-2 border-indigo-500 flex items-center">
+          <i class="fas fa-share-alt text-indigo-500 mr-2"></i> Share Your Report
+        </h2>
+        <form class="share-report space-y-4" id="shareReportForm">
+          <input type="text" id="reportLink" readonly aria-label="Generated user report link" placeholder="Your shareable report link will appear here" class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg" />
+          <div class="flex gap-2">
+            <button type="button" id="copyBtn" aria-describedby="copyMsg" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+              <i class="fas fa-copy mr-1"></i> Copy Link
+            </button>
+            <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+              <i class="fab fa-facebook mr-1"></i> Share
+            </button>
+            <button type="button" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+              <i class="fab fa-instagram mr-1"></i> Share
+            </button>
+          </div>
+          <div id="copyMsg" aria-live="polite" class="text-sm text-green-500 font-medium"></div>
+        </form>
+      </section>
+      
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 section-card support-info" aria-labelledby="support-title">
+        <h2 id="support-title" class="text-xl font-bold mb-4 pb-2 border-b-2 border-indigo-500 flex items-center">
+          <i class="fas fa-headset text-indigo-500 mr-2"></i> Community Support
+        </h2>
+        <div class="space-y-3">
+          <p>Have questions or need assistance? Reach out or explore resources below:</p>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-envelope text-indigo-500"></i>
+            <a href="mailto:support@yourcompany.com" class="text-indigo-600 dark:text-indigo-400 hover:underline">support@yourcompany.com</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-question-circle text-indigo-500"></i>
+            <a href="https://yourcompany.com/faq" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline">Frequently Asked Questions</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-book text-indigo-500"></i>
+            <a href="https://yourcompany.com/community-guidelines" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline">Community Guidelines</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-gray-800 text-center p-4 text-sm text-gray-400">
+  &copy; 2024 Your Company | <a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a> | <a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a>
+</footer>
+
+<script>
+  (function() {
+    // Sync dark mode from saved preference
+    const savedMode = localStorage.getItem('themeMode');
+    if (savedMode === 'dark') {
+      document.body.classList.add('dark');
+    }
+
+    // Generate a dummy shareable report link (in a real app this would be server generated)
+    const reportInput = document.getElementById('reportLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyMsg = document.getElementById('copyMsg');
+
+    function generateReportLink() {
+      // For demo, compose a link with random user id and timestamp
+      const baseUrl = window.location.origin;
+      const userId = 'user123';
+      const timestamp = Date.now();
+      return `${baseUrl}/user-report/${userId}?t=${timestamp}`;
+    }
+
+    function clearMessage() {
+      copyMsg.textContent = '';
+    }
+
+    reportInput.value = generateReportLink();
+
+    copyBtn.addEventListener('click', () => {
+      reportInput.select();
+      reportInput.setSelectionRange(0, 99999); // For mobile
+      try {
+        if(navigator.clipboard){
+          navigator.clipboard.writeText(reportInput.value);
+        } else {
+          document.execCommand('copy');
+        }
+        copyMsg.textContent = 'Link copied!';
+      } catch {
+        copyMsg.textContent = 'Failed to copy link.';
+      }
+      setTimeout(clearMessage, 2000);
+      copyBtn.focus();
+    });
+  })();
+</script>
+</body>
+</html>
+

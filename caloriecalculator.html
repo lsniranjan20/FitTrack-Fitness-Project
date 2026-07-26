@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator - FitQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .switch-unit {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        .switch-unit input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #4f46e5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        .slider-text {
+            position: absolute;
+            top: 6px;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+        }
+        .us-text {
+            left: 8px;
+        }
+        .metric-text {
+            right: 8px;
+        }
+        
+        .stats-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            transition: width 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="mobile-menu-button" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div class="flex items-center">
+                    <i class="fas fa-dumbbell text-2xl text-emerald-500"></i>
+                    <h1 class="text-xl text-gray-800 font-bold ml-2">Fit<span class="text-emerald-500">Track</span></h1>
+                </div>
+
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="flex items-center bg-gray-100 rounded-full px-3 py-1">
+                        <div class="w-6 h-6 bg-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">L3</div>
+                        <span class="text-gray-700 text-sm">250/500 XP</span>
+                    </div>
+                </div>
+                <a href="functionality.php" class="bg-indigo-100 text-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-200 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+                    <i class="fas fa-calculator text-indigo-500 mr-2"></i>Calorie Calculator
+                </h1>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-500 hidden md:block">Track your nutrition needs</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6">
+                    <h2 class="text-xl font-semibold mb-2">Calculate Your Daily Calorie Needs</h2>
+                    <p class="text-indigo-100">
+                        Estimate the number of calories you need based on your Basal Metabolic Rate (BMR) and activity level.
+                        This calculator can help you set goals for weight maintenance, loss, or gain.
+                    </p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-center mb-6">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-medium text-gray-700">US</span>
+                            <label class="switch-unit">
+                                <input type="checkbox" id="unitToggle">
+                                <span class="slider"></span>
+                                <span class="slider-text us-text">US</span>
+                                <span class="slider-text metric-text">M</span>
+                            </label>
+                            <span class="text-sm font-medium text-gray-700">Metric</span>
+                        </div>
+                    </div>
+
+                    <div id="metricForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                                <input type="number" id="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       min="15" max="80" value="25">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                                <div class="flex space-x-6">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="male" checked class="text-indigo-600 focus:ring-indigo-500 h-5 w-5">
+                                        <span class="ml-2">Male</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="female" class="text-indigo-600 focus:ring-indigo-500 h-5 w-5">
+                                        <span class="ml-2">Female</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="height" class="block text-sm font-medium text-gray-700 mb-1">Height (cm)</label>
+                                <input type="number" id="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       value="180">
+                            </div>
+                            <div>
+                                <label for="weight" class="block text-sm font-medium text-gray-700 mb-1">Weight (kg)</label>
+                                <input type="number" id="weight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       value="65" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="usForm" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="ageUs" class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                                <input type="number" id="ageUs" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       min="15" max="80" value="25">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                                <div class="flex space-x-6">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="genderUs" value="male" checked class="text-indigo-600 focus:ring-indigo-500 h-5 w-5">
+                                        <span class="ml-2">Male</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="genderUs" value="female" class="text-indigo-600 focus:ring-indigo-500 h-5 w-5">
+                                        <span class="ml-2">Female</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="heightFeet" class="block text-sm font-medium text-gray-700 mb-1">Height (ft)</label>
+                                <input type="number" id="heightFeet" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       value="5" min="3" max="8">
+                            </div>
+                            <div>
+                                <label for="heightInches" class="block text-sm font-medium text-gray-700 mb-1">Height (in)</label>
+                                <input type="number" id="heightInches" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                       value="11" min="0" max="11">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="weightLbs" class="block text-sm font-medium text-gray-700 mb-1">Weight (lbs)</label>
+                            <input type="number" id="weightLbs" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                                   value="143" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="activity" class="block text-sm font-medium text-gray-700 mb-1">Activity Level</label>
+                        <select id="activity" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            <option value="1.2">Sedentary: little or no exercise</option>
+                            <option value="1.375">Light: exercise 1-3 times/week</option>
+                            <option value="1.55" selected>Moderate: exercise 4-5 times/week</option>
+                            <option value="1.725">Active: daily exercise or intense exercise 3-4 times/week</option>
+                            <option value="1.9">Very Active: intense exercise 6-7 times/week</option>
+                            <option value="2.0">Extra Active: very intense exercise daily or physical job</option>
+                        </select>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button id="calculateBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-6 rounded-lg transition flex items-center justify-center">
+                            <i class="fas fa-calculator mr-2"></i> Calculate
+                        </button>
+                        <button id="clearBtn" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 px-6 rounded-lg transition flex items-center justify-center">
+                            <i class="fas fa-redo-alt mr-2"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="result" class="hidden bg-white rounded-xl shadow-md overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-6">
+                    <h2 class="text-xl font-semibold mb-2">
+                        <i class="fas fa-chart-pie mr-2"></i> Your Results
+                    </h2>
+                    <p class="text-emerald-100">
+                        Based on your inputs, here are your estimated daily calorie needs.
+                    </p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="stats-card bg-blue-50 p-5 rounded-lg text-center">
+                            <div class="p-3 rounded-full bg-blue-100 text-blue-500 mx-auto mb-3 w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-fire text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-blue-800 mb-2">Maintenance</h3>
+                            <p id="maintenance" class="text-3xl font-bold text-blue-900">-</p>
+                            <p class="text-sm text-gray-600 mt-1">calories/day</p>
+                            <p class="text-xs text-gray-500 mt-3">Calories to maintain your current weight</p>
+                        </div>
+                        
+                        <div class="stats-card bg-purple-50 p-5 rounded-lg text-center">
+                            <div class="p-3 rounded-full bg-purple-100 text-purple-500 mx-auto mb-3 w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-weight-scale text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-purple-800 mb-2">Weight Loss</h3>
+                            <p id="weightLoss" class="text-3xl font-bold text-purple-900">-</p>
+                            <p class="text-sm text-gray-600 mt-1">calories/day</p>
+                            <p class="text-xs text-gray-500 mt-3">Calories to lose about 1 pound per week</p>
+                        </div>
+                        
+                        <div class="stats-card bg-green-50 p-5 rounded-lg text-center">
+                            <div class="p-3 rounded-full bg-green-100 text-green-500 mx-auto mb-3 w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-plus text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-green-800 mb-2">Weight Gain</h3>
+                            <p id="weightGain" class="text-3xl font-bold text-green-900">-</p>
+                            <p class="text-sm text-gray-600 mt-1">calories/day</p>
+                            <p class="text-xs text-gray-500 mt-3">Calories to gain about 1 pound per week</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-indigo-50 p-5 rounded-lg mb-6">
+                        <h3 class="text-lg font-semibold text-indigo-800 mb-3">Macronutrient Breakdown</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <h4 class="font-medium text-gray-700 mb-1">Protein (30%)</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-1">
+                                    <div class="bg-red-500 h-2.5 rounded-full progress-bar" style="width: 30%"></div>
+                                </div>
+                                <p id="protein" class="text-sm text-gray-600">- g (- calories)</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium text-gray-700 mb-1">Carbohydrates (40%)</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-1">
+                                    <div class="bg-yellow-500 h-2.5 rounded-full progress-bar" style="width: 40%"></div>
+                                </div>
+                                <p id="carbs" class="text-sm text-gray-600">- g (- calories)</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium text-gray-700 mb-1">Fats (30%)</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-1">
+                                    <div class="bg-blue-500 h-2.5 rounded-full progress-bar" style="width: 30%"></div>
+                                </div>
+                                <p id="fats" class="text-sm text-gray-600">- g (- calories)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <h3 class="text-sm font-semibold text-gray-700 mb-2">Activity Level Guide</h3>
+                <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• <strong>Exercise:</strong> 15-30 minutes of elevated heart rate activity</li>
+                    <li>• <strong>Intense exercise:</strong> 45-120 minutes of elevated heart rate activity</li>
+                    <li>• <strong>Very intense exercise:</strong> 2+ hours of elevated heart rate activity</li>
+                </ul>
+            </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const unitToggle = document.getElementById('unitToggle');
+            const metricForm = document.getElementById('metricForm');
+            const usForm = document.getElementById('usForm');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultDiv = document.getElementById('result');
+
+            // Toggle between metric and US units
+            unitToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    metricForm.classList.add('hidden');
+                    usForm.classList.remove('hidden');
+                } else {
+                    metricForm.classList.remove('hidden');
+                    usForm.classList.add('hidden');
+                }
+            });
+
+            // Calculate calories
+            calculateBtn.addEventListener('click', function() {
+                let bmr, height, weight, age;
+                
+                if (unitToggle.checked) {
+                    // US units (lbs, ft/in)
+                    const feet = parseFloat(document.getElementById('heightFeet').value);
+                    const inches = parseFloat(document.getElementById('heightInches').value);
+                    height = feet * 12 + inches; // total inches
+                    weight = parseFloat(document.getElementById('weightLbs').value);
+                    age = parseFloat(document.getElementById('ageUs').value);
+                } else {
+                    // Metric units (kg, cm)
+                    height = parseFloat(document.getElementById('height').value);
+                    weight = parseFloat(document.getElementById('weight').value);
+                    age = parseFloat(document.getElementById('age').value);
+                }
+
+                const gender = document.querySelector('input[name="gender"]:checked').value;
+                const activityLevel = parseFloat(document.getElementById('activity').value);
+
+                // Calculate BMR (Basal Metabolic Rate)
+                if (gender === 'male') {
+                    if (unitToggle.checked) {
+                        // US units: Mifflin-St Jeor Equation
+                        bmr = 10 * (weight / 2.205) + 6.25 * (height * 2.54) - 5 * age + 5;
+                    } else {
+                        // Metric units
+                        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                    }
+                } else {
+                    if (unitToggle.checked) {
+                        // US units
+                        bmr = 10 * (weight / 2.205) + 6.25 * (height * 2.54) - 5 * age - 161;
+                    } else {
+                        // Metric units
+                        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                    }
+                }
+
+                // Calculate TDEE (Total Daily Energy Expenditure)
+                const maintenance = Math.round(bmr * activityLevel);
+                const weightLoss = maintenance - 500;
+                const weightGain = maintenance + 500;
+
+                // Display results
+                document.getElementById('maintenance').textContent = maintenance;
+                document.getElementById('weightLoss').textContent = weightLoss;
+                document.getElementById('weightGain').textContent = weightGain;
+                resultDiv.classList.remove('hidden');
+            });
+
+            // Clear form
+            clearBtn.addEventListener('click', function() {
+                document.querySelectorAll('input[type="number"]').forEach(input => {
+                    input.value = '';
+                });
+                document.getElementById('age').value = '25';
+                document.getElementById('height').value = '180';
+                document.getElementById('weight').value = '65';
+                document.getElementById('heightFeet').value = '5';
+                document.getElementById('heightInches').value = '11';
+                document.getElementById('weightLbs').value = '143';
+                document.getElementById('activity').value = '1.55';
+                resultDiv.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
